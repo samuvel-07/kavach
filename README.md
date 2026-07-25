@@ -15,9 +15,9 @@ Team **Tech Swirl** · Samuvel Godsan S (solo) · (Anna University)
 | | |
 |---|---|
 | Live deployment (Zoho Catalyst) | `https://kavach-60078268134.development.catalystserverless.in/app/index.html` |
-| Demo video - [https://youtu.be/hcrIZKXCRqw](https://youtu.be/hcrIZKXCRqw?si=ySXDY_yr44QkA4y8)
-| Evaluator demo login - evaluator@demo.com 
-password - KavachDemo123!
+| Demo video - [https://youtu.be/hcrIZKXCRqw] | (https://youtu.be/hcrIZKXCRqw?si=ySXDY_yr44QkA4y8) |
+| Evaluator demo login - | evaluator@demo.com |
+| password -| KavachDemo123! |
 
 ---
 
