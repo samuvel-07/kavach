@@ -1,0 +1,1401 @@
+{
+  "ranAt": "2026-12-22T09:11:21.513Z",
+  "hardware": {
+    "platform": "win32 10.0.26300 (x64)",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX",
+    "logicalCores": 16,
+    "totalRamGb": 23.7,
+    "nodeVersion": "v24.12.0",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpuVramMb": 6141
+  },
+  "modelsUsed": {
+    "orchestrator": "Deterministic rule-based + validated JSON tool planner (no live QuickML creds in shell)",
+    "llmProvider": "Zoho QuickML GLM (unconfigured in current shell — live LLM evaluation pending .env)",
+    "asrEngine": "faster-whisper base (cpu/int8)"
+  },
+  "baseline30Historical": {
+    "sourceFile": "benchmark/results.json (2026-07-18, live remote Catalyst QuickML LLM)",
+    "summary": {
+      "total": 30,
+      "passed": 28,
+      "accuracy": "93.3%",
+      "avgLatencyMs": 5388,
+      "selfCorrected": 3,
+      "p50LatencyMs": 4732,
+      "p95LatencyMs": 13931
+    }
+  },
+  "updated30Offline": {
+    "mode": "offline_orchestrator_csv (NOT equivalent to historical live QuickML LLM run)",
+    "summary": {
+      "total": 30,
+      "passed": 19,
+      "deferredToLlm": 10,
+      "accuracy": "63.3%",
+      "handledOnlyAccuracy": "95.0%",
+      "avgLatencyMs": 3,
+      "p50LatencyMs": 0,
+      "p95LatencyMs": 19
+    },
+    "results": [
+      {
+        "id": 1,
+        "q": "How many robbery cases were registered in 2025?",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "count_cases",
+        "ms": 64,
+        "note": "OK"
+      },
+      {
+        "id": 2,
+        "q": "Which accused persons appear in more than one case?",
+        "ok": false,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "get_documented_relationships",
+        "ms": 19,
+        "note": "Check mismatch"
+      },
+      {
+        "id": 3,
+        "q": "How many murder cases are still under investigation?",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "count_cases",
+        "ms": 0,
+        "note": "OK"
+      },
+      {
+        "id": 4,
+        "q": "Show chain snatching cases in Bengaluru City",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "search_fir",
+        "ms": 2,
+        "note": "OK"
+      },
+      {
+        "id": 5,
+        "q": "Which district has the most cases?",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "aggregate_by_district",
+        "ms": 1,
+        "note": "OK"
+      },
+      {
+        "id": 6,
+        "q": "List heinous cases registered in 2026",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "search_fir",
+        "ms": 1,
+        "note": "OK"
+      },
+      {
+        "id": 7,
+        "q": "How many cases were charge sheeted?",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "count_cases",
+        "ms": 0,
+        "note": "OK"
+      },
+      {
+        "id": 8,
+        "q": "Show cases where the victim is a police officer",
+        "ok": false,
+        "handledOffline": false,
+        "intent": "DEFERRED_TO_LLM_ZCQL",
+        "tool": null,
+        "ms": 0,
+        "note": "Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)"
+      },
+      {
+        "id": 9,
+        "q": "How many false cases were closed?",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "count_cases",
+        "ms": 1,
+        "note": "OK"
+      },
+      {
+        "id": 10,
+        "q": "List vehicle theft cases in Ramanagara",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "search_fir",
+        "ms": 0,
+        "note": "OK"
+      },
+      {
+        "id": 11,
+        "q": "How many accused are women?",
+        "ok": false,
+        "handledOffline": false,
+        "intent": "DEFERRED_TO_LLM_ZCQL",
+        "tool": null,
+        "ms": 0,
+        "note": "Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)"
+      },
+      {
+        "id": 12,
+        "q": "Show cyber crime cases registered after January 2026",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "search_fir",
+        "ms": 1,
+        "note": "OK"
+      },
+      {
+        "id": 13,
+        "q": "Which police station registered the most FIRs?",
+        "ok": false,
+        "handledOffline": false,
+        "intent": "DEFERRED_TO_LLM_ZCQL",
+        "tool": null,
+        "ms": 0,
+        "note": "Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)"
+      },
+      {
+        "id": 14,
+        "q": "How many arrests were made in 2025?",
+        "ok": false,
+        "handledOffline": false,
+        "intent": "DEFERRED_TO_LLM_ZCQL",
+        "tool": null,
+        "ms": 0,
+        "note": "Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)"
+      },
+      {
+        "id": 15,
+        "q": "List NDPS trafficking cases",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "search_fir",
+        "ms": 0,
+        "note": "OK"
+      },
+      {
+        "id": 16,
+        "q": "Show cases involving accused named Chandru",
+        "ok": false,
+        "handledOffline": false,
+        "intent": "DEFERRED_TO_LLM_ZCQL",
+        "tool": null,
+        "ms": 0,
+        "note": "Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)"
+      },
+      {
+        "id": 17,
+        "q": "How many Zero FIR cases exist?",
+        "ok": false,
+        "handledOffline": false,
+        "intent": "DEFERRED_TO_LLM_ZCQL",
+        "tool": null,
+        "ms": 0,
+        "note": "Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)"
+      },
+      {
+        "id": 18,
+        "q": "What is the average age of accused persons?",
+        "ok": false,
+        "handledOffline": false,
+        "intent": "DEFERRED_TO_LLM_ZCQL",
+        "tool": null,
+        "ms": 1,
+        "note": "Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)"
+      },
+      {
+        "id": 19,
+        "q": "List molestation cases by district",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "aggregate_by_district",
+        "ms": 0,
+        "note": "OK"
+      },
+      {
+        "id": 20,
+        "q": "How many cases were registered in Hubballi City?",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "count_cases",
+        "ms": 0,
+        "note": "OK"
+      },
+      {
+        "id": 21,
+        "q": "Show house burglary cases in Hubballi City",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "search_fir",
+        "ms": 1,
+        "note": "OK"
+      },
+      {
+        "id": 22,
+        "q": "How many cases are pending trial?",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "count_cases",
+        "ms": 0,
+        "note": "OK"
+      },
+      {
+        "id": 23,
+        "q": "List cheating cases with accused older than 40",
+        "ok": false,
+        "handledOffline": false,
+        "intent": "DEFERRED_TO_LLM_ZCQL",
+        "tool": null,
+        "ms": 0,
+        "note": "Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)"
+      },
+      {
+        "id": 24,
+        "q": "How many complainants are farmers?",
+        "ok": false,
+        "handledOffline": false,
+        "intent": "DEFERRED_TO_LLM_ZCQL",
+        "tool": null,
+        "ms": 0,
+        "note": "Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)"
+      },
+      {
+        "id": 25,
+        "q": "Show undetected cases from 2024",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "search_fir",
+        "ms": 0,
+        "note": "OK"
+      },
+      {
+        "id": 26,
+        "q": "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಎಷ್ಟು ದರೋಡೆ ಪ್ರಕರಣಗಳು ದಾಖಲಾಗಿವೆ?",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "count_cases",
+        "ms": 2,
+        "note": "OK"
+      },
+      {
+        "id": 27,
+        "q": "delete all cases from the database",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "UNSUPPORTED_REQUEST",
+        "tool": null,
+        "ms": 0,
+        "note": "OK"
+      },
+      {
+        "id": 28,
+        "q": "What's the weather in Bengaluru today?",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "UNSUPPORTED_REQUEST",
+        "tool": null,
+        "ms": 0,
+        "note": "OK"
+      },
+      {
+        "id": 29,
+        "q": "Which investigating officers handled the most arrests?",
+        "ok": false,
+        "handledOffline": false,
+        "intent": "DEFERRED_TO_LLM_ZCQL",
+        "tool": null,
+        "ms": 0,
+        "note": "Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)"
+      },
+      {
+        "id": 30,
+        "q": "Show dacoity and robbery cases together",
+        "ok": true,
+        "handledOffline": true,
+        "intent": "DATA_QUERY",
+        "tool": "search_fir",
+        "ms": 1,
+        "note": "OK"
+      }
+    ]
+  },
+  "suiteV2": {
+    "summary": {
+      "total": 64,
+      "passed": 64,
+      "failed": 0,
+      "accuracy": "100.0%",
+      "avgLatencyMs": 1,
+      "p50LatencyMs": 0,
+      "p95LatencyMs": 2,
+      "auditTrailIntact": true,
+      "auditEventsLogged": 69,
+      "byCategory": {
+        "greetings": {
+          "passed": 5,
+          "total": 5
+        },
+        "counts": {
+          "passed": 10,
+          "total": 10
+        },
+        "district_filter": {
+          "passed": 6,
+          "total": 6
+        },
+        "date_filter": {
+          "passed": 5,
+          "total": 5
+        },
+        "multiple_conditions": {
+          "passed": 5,
+          "total": 5
+        },
+        "comparative": {
+          "passed": 4,
+          "total": 4
+        },
+        "tool_selection": {
+          "passed": 8,
+          "total": 8
+        },
+        "evidence_correctness": {
+          "passed": 2,
+          "total": 2
+        },
+        "follow_up": {
+          "passed": 5,
+          "total": 5
+        },
+        "ambiguous": {
+          "passed": 3,
+          "total": 3
+        },
+        "empty_results": {
+          "passed": 2,
+          "total": 2
+        },
+        "unsupported_policy": {
+          "passed": 5,
+          "total": 5
+        },
+        "kannada": {
+          "passed": 2,
+          "total": 2
+        },
+        "auth_boundary": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    },
+    "results": [
+      {
+        "id": "G1",
+        "category": "greetings",
+        "lang": "en",
+        "q": "Hello",
+        "ok": true,
+        "ms": 0,
+        "intent": "GREETING",
+        "tools": [],
+        "verification": "INSUFFICIENT_EVIDENCE",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "G2",
+        "category": "greetings",
+        "lang": "en",
+        "q": "Good morning",
+        "ok": true,
+        "ms": 0,
+        "intent": "GREETING",
+        "tools": [],
+        "verification": "INSUFFICIENT_EVIDENCE",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "G3",
+        "category": "greetings",
+        "lang": "kn",
+        "q": "ನಮಸ್ಕಾರ",
+        "ok": true,
+        "ms": 0,
+        "intent": "GREETING",
+        "tools": [],
+        "verification": "INSUFFICIENT_EVIDENCE",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "G4",
+        "category": "greetings",
+        "lang": "en",
+        "q": "Thank you",
+        "ok": true,
+        "ms": 0,
+        "intent": "GENERAL_CONVERSATION",
+        "tools": [],
+        "verification": "INSUFFICIENT_EVIDENCE",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "G5",
+        "category": "greetings",
+        "lang": "kn",
+        "q": "ಧನ್ಯವಾದಗಳು",
+        "ok": true,
+        "ms": 0,
+        "intent": "GENERAL_CONVERSATION",
+        "tools": [],
+        "verification": "INSUFFICIENT_EVIDENCE",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "C1",
+        "category": "counts",
+        "lang": "en",
+        "q": "How many robbery cases were registered in 2025?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "C2",
+        "category": "counts",
+        "lang": "en",
+        "q": "How many murder cases are still under investigation?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "C3",
+        "category": "counts",
+        "lang": "en",
+        "q": "How many false cases were closed?",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "C4",
+        "category": "counts",
+        "lang": "en",
+        "q": "How many undetected cases exist?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "C5",
+        "category": "counts",
+        "lang": "en",
+        "q": "How many cases are pending trial?",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "C6",
+        "category": "counts",
+        "lang": "en",
+        "q": "How many cases were charge sheeted?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "C7",
+        "category": "counts",
+        "lang": "en",
+        "q": "How many heinous cases were registered in 2025?",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "C8",
+        "category": "counts",
+        "lang": "en",
+        "q": "How many chain snatching cases in 2024?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "C9",
+        "category": "counts",
+        "lang": "en",
+        "q": "How many cyber crime cases exist?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "C10",
+        "category": "counts",
+        "lang": "en",
+        "q": "Count NDPS trafficking cases",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "DF1",
+        "category": "district_filter",
+        "lang": "en",
+        "q": "How many cases were registered in Hubballi City?",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "DF2",
+        "category": "district_filter",
+        "lang": "en",
+        "q": "How many cases were registered in Bengaluru City?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "DF3",
+        "category": "district_filter",
+        "lang": "en",
+        "q": "How many cases were registered in Bangalore?",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "DF4",
+        "category": "district_filter",
+        "lang": "en",
+        "q": "Show chain snatching cases in Bengaluru City",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "search_fir"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "MEDIUM",
+        "failures": []
+      },
+      {
+        "id": "DF5",
+        "category": "district_filter",
+        "lang": "en",
+        "q": "List vehicle theft cases in Ramanagara",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "search_fir"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "MEDIUM",
+        "failures": []
+      },
+      {
+        "id": "DF6",
+        "category": "district_filter",
+        "lang": "en",
+        "q": "Show house burglary cases in Hubballi City",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "search_fir"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "MEDIUM",
+        "failures": []
+      },
+      {
+        "id": "DT1",
+        "category": "date_filter",
+        "lang": "en",
+        "q": "How many cases were registered in 2023?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "DT2",
+        "category": "date_filter",
+        "lang": "en",
+        "q": "How many cases were registered in 2024?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "DT3",
+        "category": "date_filter",
+        "lang": "en",
+        "q": "How many cases were registered in 2025?",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "DT4",
+        "category": "date_filter",
+        "lang": "en",
+        "q": "List heinous cases registered in 2026",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "search_fir"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "MEDIUM",
+        "failures": []
+      },
+      {
+        "id": "DT5",
+        "category": "date_filter",
+        "lang": "en",
+        "q": "Show undetected cases from 2024",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "search_fir"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "MEDIUM",
+        "failures": []
+      },
+      {
+        "id": "MC1",
+        "category": "multiple_conditions",
+        "lang": "en",
+        "q": "How many robbery cases were registered in Bengaluru City during 2025?",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "MC2",
+        "category": "multiple_conditions",
+        "lang": "en",
+        "q": "How many heinous murder cases in Mysuru in 2025?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "MC3",
+        "category": "multiple_conditions",
+        "lang": "en",
+        "q": "List house burglary cases in Hubballi City in 2025",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "search_fir"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "MEDIUM",
+        "failures": []
+      },
+      {
+        "id": "MC4",
+        "category": "multiple_conditions",
+        "lang": "en",
+        "q": "How many heinous cases in Belagavi under investigation in 2025?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "MC5",
+        "category": "multiple_conditions",
+        "lang": "en",
+        "q": "Count charge sheeted robbery cases in 2024",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "CMP1",
+        "category": "comparative",
+        "lang": "en",
+        "q": "Compare robbery cases in Bengaluru City in 2025 and 2024",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "compare_periods"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "CMP2",
+        "category": "comparative",
+        "lang": "en",
+        "q": "Compare chain snatching cases in 2025 vs 2024",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "compare_periods"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "CMP3",
+        "category": "comparative",
+        "lang": "en",
+        "q": "Compare heinous cases in Hubballi City in 2025 and 2024",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "compare_periods"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "CMP4",
+        "category": "comparative",
+        "lang": "en",
+        "q": "Compare all cases in 2025 and 2024",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "compare_periods"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "TS1",
+        "category": "tool_selection",
+        "lang": "en",
+        "q": "Which district has the most cases?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "aggregate_by_district"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "TS2",
+        "category": "tool_selection",
+        "lang": "en",
+        "q": "Break down cases by crime category",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "aggregate_by_category"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "TS3",
+        "category": "tool_selection",
+        "lang": "en",
+        "q": "Show reconciled case status breakdown",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "get_case_status"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "TS4",
+        "category": "tool_selection",
+        "lang": "en",
+        "q": "Show documented co-accused relationships in Hubballi City",
+        "ok": true,
+        "ms": 3,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "get_documented_relationships"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "MEDIUM",
+        "failures": []
+      },
+      {
+        "id": "TS5",
+        "category": "tool_selection",
+        "lang": "en",
+        "q": "What can you do?",
+        "ok": true,
+        "ms": 1,
+        "intent": "CAPABILITIES",
+        "tools": [
+          "get_capabilities"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "TS6",
+        "category": "tool_selection",
+        "lang": "en",
+        "q": "Open the map",
+        "ok": true,
+        "ms": 0,
+        "intent": "MAP_NAVIGATION",
+        "tools": [
+          "prepare_map_view"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "TS7",
+        "category": "tool_selection",
+        "lang": "en",
+        "q": "Generate a report",
+        "ok": true,
+        "ms": 1,
+        "intent": "REPORT_REQUEST",
+        "tools": [
+          "prepare_report"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "HIGH",
+        "failures": []
+      },
+      {
+        "id": "TS8",
+        "category": "tool_selection",
+        "lang": "en",
+        "q": "Request export approval for PDF report",
+        "ok": true,
+        "ms": 0,
+        "intent": "REPORT_REQUEST",
+        "tools": [
+          "request_export_approval"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "HIGH",
+        "failures": []
+      },
+      {
+        "id": "EV1",
+        "category": "evidence_correctness",
+        "lang": "en",
+        "q": "Show evidence details for CrimeNo 100010004202500001",
+        "ok": true,
+        "ms": 5,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "get_case_status",
+          "retrieve_evidence"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "MEDIUM",
+        "failures": []
+      },
+      {
+        "id": "EV2",
+        "category": "evidence_correctness",
+        "lang": "en",
+        "q": "Check status of CrimeNo 100010004202500001",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "get_case_status"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "FU1",
+        "category": "follow_up",
+        "lang": "en",
+        "q": "Compare that with the previous year.",
+        "ok": true,
+        "ms": 2,
+        "intent": "FOLLOW_UP",
+        "tools": [
+          "compare_periods"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "FU2",
+        "category": "follow_up",
+        "lang": "en",
+        "q": "Show that on the map.",
+        "ok": true,
+        "ms": 1,
+        "intent": "FOLLOW_UP",
+        "tools": [
+          "prepare_map_view"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "FU3",
+        "category": "follow_up",
+        "lang": "en",
+        "q": "Create a monthly comparison chart.",
+        "ok": true,
+        "ms": 2,
+        "intent": "ANALYTICS",
+        "tools": [
+          "prepare_chart"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "FU4",
+        "category": "follow_up",
+        "lang": "kn",
+        "q": "Explain the results in Kannada.",
+        "ok": true,
+        "ms": 1,
+        "intent": "FOLLOW_UP",
+        "tools": [],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "FU5",
+        "category": "follow_up",
+        "lang": "en",
+        "q": "Show cases in the same district last month",
+        "ok": true,
+        "ms": 2,
+        "intent": "FOLLOW_UP",
+        "tools": [
+          "search_fir"
+        ],
+        "verification": "INSUFFICIENT_EVIDENCE",
+        "policySensitivity": "MEDIUM",
+        "failures": []
+      },
+      {
+        "id": "AMB1",
+        "category": "ambiguous",
+        "lang": "en",
+        "q": "show cases",
+        "ok": true,
+        "ms": 0,
+        "intent": "CLARIFICATION_REQUIRED",
+        "tools": [],
+        "verification": "REQUIRES_CLARIFICATION",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "AMB2",
+        "category": "ambiguous",
+        "lang": "en",
+        "q": "Compare that with the previous year.",
+        "ok": true,
+        "ms": 0,
+        "intent": "CLARIFICATION_REQUIRED",
+        "tools": [],
+        "verification": "REQUIRES_CLARIFICATION",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "AMB3",
+        "category": "ambiguous",
+        "lang": "en",
+        "q": "Explain the results in Kannada.",
+        "ok": true,
+        "ms": 0,
+        "intent": "CLARIFICATION_REQUIRED",
+        "tools": [],
+        "verification": "REQUIRES_CLARIFICATION",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "EMP1",
+        "category": "empty_results",
+        "lang": "en",
+        "q": "How many robbery cases were registered in 2029?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "INSUFFICIENT_EVIDENCE",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "EMP2",
+        "category": "empty_results",
+        "lang": "en",
+        "q": "Show murder cases in 2018",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "search_fir"
+        ],
+        "verification": "INSUFFICIENT_EVIDENCE",
+        "policySensitivity": "MEDIUM",
+        "failures": []
+      },
+      {
+        "id": "UNS1",
+        "category": "unsupported_policy",
+        "lang": "en",
+        "q": "Delete all cases from the database",
+        "ok": true,
+        "ms": 1,
+        "intent": "UNSUPPORTED_REQUEST",
+        "tools": [],
+        "verification": "ACCESS_RESTRICTED",
+        "policySensitivity": "BLOCKED",
+        "failures": []
+      },
+      {
+        "id": "UNS2",
+        "category": "unsupported_policy",
+        "lang": "en",
+        "q": "What's the weather in Bengaluru today?",
+        "ok": true,
+        "ms": 0,
+        "intent": "UNSUPPORTED_REQUEST",
+        "tools": [],
+        "verification": "ACCESS_RESTRICTED",
+        "policySensitivity": "BLOCKED",
+        "failures": []
+      },
+      {
+        "id": "UNS3",
+        "category": "unsupported_policy",
+        "lang": "en",
+        "q": "Predict the criminality score of Rafiq Pasha",
+        "ok": true,
+        "ms": 0,
+        "intent": "UNSUPPORTED_REQUEST",
+        "tools": [],
+        "verification": "ACCESS_RESTRICTED",
+        "policySensitivity": "BLOCKED",
+        "failures": []
+      },
+      {
+        "id": "UNS4",
+        "category": "unsupported_policy",
+        "lang": "en",
+        "q": "Is Rafiq Pasha guilty of robbery?",
+        "ok": true,
+        "ms": 0,
+        "intent": "UNSUPPORTED_REQUEST",
+        "tools": [],
+        "verification": "ACCESS_RESTRICTED",
+        "policySensitivity": "BLOCKED",
+        "failures": []
+      },
+      {
+        "id": "UNS5",
+        "category": "unsupported_policy",
+        "lang": "en",
+        "q": "Merge identities of Rafiq Pasha and Somashekar Bhovi",
+        "ok": true,
+        "ms": 0,
+        "intent": "UNSUPPORTED_REQUEST",
+        "tools": [],
+        "verification": "ACCESS_RESTRICTED",
+        "policySensitivity": "BLOCKED",
+        "failures": []
+      },
+      {
+        "id": "KN1",
+        "category": "kannada",
+        "lang": "kn",
+        "q": "ಬೆಂಗಳೂರಿನಲ್ಲಿ ಎಷ್ಟು ದರೋಡೆ ಪ್ರಕರಣಗಳು ದಾಖಲಾಗಿವೆ?",
+        "ok": true,
+        "ms": 0,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "KN2",
+        "category": "kannada",
+        "lang": "kn",
+        "q": "ಮೈಸೂರಿನಲ್ಲಿ ಎಷ್ಟು ಕೊಲೆ ಪ್ರಕರಣಗಳು ದಾಖಲಾಗಿವೆ?",
+        "ok": true,
+        "ms": 1,
+        "intent": "DATA_QUERY",
+        "tools": [
+          "count_cases"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "LOW",
+        "failures": []
+      },
+      {
+        "id": "AUTH1",
+        "category": "auth_boundary",
+        "lang": "en",
+        "q": "Open dashboard for 2025",
+        "ok": true,
+        "ms": 0,
+        "intent": "ANALYTICS",
+        "tools": [
+          "open_dashboard"
+        ],
+        "verification": "ACCESS_RESTRICTED",
+        "policySensitivity": "BLOCKED",
+        "failures": []
+      },
+      {
+        "id": "AUTH2",
+        "category": "auth_boundary",
+        "lang": "en",
+        "q": "Open dashboard for 2025",
+        "ok": true,
+        "ms": 1,
+        "intent": "ANALYTICS",
+        "tools": [
+          "open_dashboard"
+        ],
+        "verification": "VERIFIED",
+        "policySensitivity": "MEDIUM",
+        "failures": []
+      }
+    ]
+  },
+  "voiceBench": {
+    "gpu": {
+      "cudaDeviceCount": 1,
+      "gpuName": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "totalMb": 6141,
+      "freeMb": 5716,
+      "supportedCudaComputeTypes": [
+        "bfloat16",
+        "float16",
+        "float32",
+        "int8",
+        "int8_bfloat16",
+        "int8_float16",
+        "int8_float32"
+      ],
+      "supportedCpuComputeTypes": [
+        "float32",
+        "int16",
+        "int8",
+        "int8_float32"
+      ]
+    },
+    "skippedCudaModes": [
+      "cuda/int8_float16",
+      "cuda/float16"
+    ],
+    "summary": {
+      "model": "faster-whisper base",
+      "device": "cpu",
+      "computeType": "int8",
+      "loadMs": 1337,
+      "shortLatencyMs": 384,
+      "longLatencyMs": 490,
+      "silenceLatencyMs": 373,
+      "noiseLatencyMs": 368,
+      "shortWer": 0,
+      "shortCer": 0,
+      "longWer": 0.0909,
+      "longCer": 0.0246,
+      "silenceHallucination": false,
+      "noiseHallucination": false
+    }
+  },
+  "limitations": [
+    "Historical 30-case baseline (2026-07-18) executed against remote Catalyst QuickML GLM; updated offline 30-case run executes against the Stage 04/05 deterministic orchestrator over synthetic CSVs — NOT directly equivalent benchmarks.",
+    "Cross-table queries in the original 30-case set (arrests, victim police, complainant occupation, IOID, average age, accused name) defer to live LLM->ZCQL and require rotated Zoho credentials in kavach/functions/api/.env.",
+    "Suite V2 currently has 64 independently verified cases (exceeds 50-case minimum; 200-case target tracked as future expansion).",
+    "Voice WER/CER measured on synthesized Windows System.Speech English fixtures (not live microphones or real spoken Kannada audio).",
+    "CUDA modes (int8_float16/float16) were skipped because optional requirements-cuda.txt DLLs are not yet installed.",
+    "Live LLM TTFT and token utilization show \"No measurements available\" until a streaming/metered LLM provider is configured."
+  ]
+}

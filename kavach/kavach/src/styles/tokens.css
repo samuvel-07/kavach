@@ -1,0 +1,89 @@
+/* ============================================================
+   KAVACH 2.0 — Enterprise Intelligence Design Tokens
+   ============================================================ */
+
+:root {
+  /* Core palette (Stage 02 spec) */
+  --bg-primary: #080D16;
+  --bg-secondary: #0D1421;
+  --bg-sidebar: #0B111D;
+  --bg-surface: #111B2B;
+  --bg-elevated: #152033;
+  --border-default: #223047;
+  --border-subtle: #182336;
+  --border-strong: #2E405C;
+
+  /* Semantic accents */
+  --accent-primary: #F5A623;
+  --accent-primary-hover: #FFBA42;
+  --accent-primary-soft: rgba(245, 166, 35, 0.12);
+  --accent-primary-border: rgba(245, 166, 35, 0.30);
+
+  --accent-voice: #38BDF8;
+  --accent-voice-soft: rgba(56, 189, 248, 0.12);
+  --accent-voice-border: rgba(56, 189, 248, 0.32);
+
+  --color-success: #34D399;
+  --color-success-soft: rgba(52, 211, 153, 0.12);
+  --color-warning: #FBBF24;
+  --color-warning-soft: rgba(251, 191, 36, 0.12);
+  --color-error: #F87171;
+  --color-error-soft: rgba(248, 113, 113, 0.12);
+
+  /* Typography */
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-faint: #475569;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* Legacy alias mappings so existing modules inherit V2.0 palette seamlessly */
+  --bg: var(--bg-primary);
+  --surface: var(--bg-surface);
+  --surface-raised: var(--bg-elevated);
+  --surface-hover: #18253A;
+  --surface-active: #1D2D46;
+  --border: var(--border-default);
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+  --text-dim: var(--text-muted);
+  --accent: var(--accent-primary);
+  --accent-hover: var(--accent-primary-hover);
+  --accent-muted: var(--accent-primary-soft);
+  --accent-border: var(--accent-primary-border);
+  --cyan: var(--accent-voice);
+  --success: var(--color-success);
+  --error: var(--color-error);
+  --sans: var(--font-sans);
+  --mono: var(--font-mono);
+
+  /* Layout & motion */
+  --sidebar-w: 244px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h: 52px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --t-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --t-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --t-slow: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}

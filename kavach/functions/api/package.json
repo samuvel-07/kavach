@@ -5,6 +5,7 @@
 	"author": "samctech01@gmail.com",
 	"dependencies": {
 		"express": "^4.19.2",
+		"multer": "^2.2.0",
 		"zcatalyst-sdk-node": "latest"
 	}
 }

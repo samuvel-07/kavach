@@ -1,0 +1,89 @@
+{
+  "gpuBefore": {
+    "cudaDeviceCount": 1,
+    "gpuName": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "totalMb": 6141,
+    "freeMb": 5716,
+    "supportedCudaComputeTypes": [
+      "bfloat16",
+      "float16",
+      "float32",
+      "int8",
+      "int8_bfloat16",
+      "int8_float16",
+      "int8_float32"
+    ],
+    "supportedCpuComputeTypes": [
+      "float32",
+      "int16",
+      "int8",
+      "int8_float32"
+    ]
+  },
+  "results": [
+    {
+      "model": "base",
+      "device": "cuda",
+      "computeType": "int8_float16",
+      "ok": false,
+      "skipped": true,
+      "error": "cublas64_12.dll not found (install optional requirements-cuda.txt for GPU acceleration)"
+    },
+    {
+      "model": "base",
+      "device": "cuda",
+      "computeType": "float16",
+      "ok": false,
+      "skipped": true,
+      "error": "cublas64_12.dll not found (install optional requirements-cuda.txt for GPU acceleration)"
+    },
+    {
+      "model": "base",
+      "device": "cpu",
+      "computeType": "int8",
+      "ok": true,
+      "loadMs": 1337,
+      "gpuAfterLoad": 5716,
+      "short": {
+        "text": "How many robbery cases in 2025?",
+        "language": "en",
+        "languageProb": 1.0,
+        "durationMs": 3655,
+        "latencyMs": 384,
+        "device": "cpu",
+        "computeType": "int8",
+        "model": "base"
+      },
+      "long": {
+        "text": "Show all chain snatching and house burglary cases registered in Bengaluru city and hub alley city during 2025 that are still under investigation.",
+        "language": "en",
+        "languageProb": 1.0,
+        "durationMs": 9580,
+        "latencyMs": 490,
+        "device": "cpu",
+        "computeType": "int8",
+        "model": "base"
+      },
+      "silence": {
+        "text": "",
+        "language": "en",
+        "languageProb": 1.0,
+        "durationMs": 2000,
+        "latencyMs": 373,
+        "device": "cpu",
+        "computeType": "int8",
+        "model": "base"
+      },
+      "noise": {
+        "text": "",
+        "language": "en",
+        "languageProb": 1.0,
+        "durationMs": 2000,
+        "latencyMs": 368,
+        "device": "cpu",
+        "computeType": "int8",
+        "model": "base"
+      }
+    }
+  ]
+}

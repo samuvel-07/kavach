@@ -1,14 +1,18 @@
 import React from 'react';
 
-export default function EvidenceChips({ evidence, onSelect }) {
+export default function EvidenceChips({ evidence, selected, onSelect }) {
   if (!evidence || evidence.length === 0) return null;
-  const show = evidence.slice(0, 10);
+  const show = evidence.slice(0, 12);
   const more = evidence.length - show.length;
   return (
     <div className="evidence">
-      <span className="evidence-lbl">Evidence (Click to investigate)</span>
       {show.map((e, i) => (
-        <button key={i} className="ev-chip btn-ev" title={`Investigate Case: ${e}`} onClick={() => onSelect?.(e)}>
+        <button
+          key={i}
+          className={`ev-chip btn-ev ${String(selected) === String(e) ? 'active' : ''}`}
+          title={`Inspect record ${e}`}
+          onClick={() => onSelect?.(e)}
+        >
           {e}
         </button>
       ))}

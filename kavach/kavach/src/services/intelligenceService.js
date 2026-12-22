@@ -8,9 +8,7 @@
  * @param {Object} msg - The message object containing answer, rows, sql, etc.
  * @returns {Promise<{insights: import('../types/intelligence').IntelligenceInsight[], questions: string[]}>}
  */
-const API_BASE = process.env.NODE_ENV === 'development'
-  ? 'https://kavach-60078268134.development.catalystserverless.in'
-  : '';
+const API_BASE = '';
 
 export async function generateIntelligence(msg) {
   const rows = msg.rows || [];
