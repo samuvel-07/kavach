@@ -82,7 +82,7 @@ export function speakWithProvider(text, preferredLang = 'en', { onStart, onEnd, 
       ok: false,
       provider: 'text-only',
       language: detected,
-      reason: `No ${names[detected] || detected} TTS voice is installed on this browser/OS — showing verified text response instead.`,
+      reason: `No ${names[detected] || detected} TTS voice is installed on this browser/OS · showing verified text response instead.`,
     };
   }
 

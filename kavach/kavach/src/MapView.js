@@ -292,7 +292,7 @@ export default function MapView({ onAskCase, presetFilters = null }) {
       heinous,
       heinousPct: total > 0 ? ((heinous / total) * 100).toFixed(1) : '0.0',
       activeDistricts: sorted.length,
-      peakDistrict: sorted[0]?.[0] || '—',
+      peakDistrict: sorted[0]?.[0] || 'N/A',
       peakCount: sorted[0]?.[1] || 0,
     };
   }, [points, total]);
@@ -428,7 +428,7 @@ export default function MapView({ onAskCase, presetFilters = null }) {
         <div className="map-tel-item">
           <span className="map-tel-label">Peak Hotspot</span>
           <span className="map-tel-val map-tel-accent">
-            {loading ? '…' : stats.peakDistrict !== '—' ? `${stats.peakDistrict} (${stats.peakCount})` : '—'}
+            {loading ? '…' : stats.peakDistrict !== 'N/A' ? `${stats.peakDistrict} (${stats.peakCount})` : 'N/A'}
           </span>
         </div>
       </div>
@@ -485,7 +485,7 @@ export default function MapView({ onAskCase, presetFilters = null }) {
                     <div><span>District</span><strong>{p.district}</strong></div>
                     {p.station && <div><span>Station</span><strong>{p.station}</strong></div>}
                     <div><span>Registered</span><strong>{p.date}</strong></div>
-                    {p.statusId > 0 && <div><span>Status</span><strong>{STATUS_LABELS[p.statusId] || '—'}</strong></div>}
+                    {p.statusId > 0 && <div><span>Status</span><strong>{STATUS_LABELS[p.statusId] || 'N/A'}</strong></div>}
                   </div>
                   <button className="map-popup-btn" onClick={() => onAskCase(p.crimeNo)}>
                     Investigate in Chat

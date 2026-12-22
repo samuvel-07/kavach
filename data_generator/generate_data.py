@@ -1,5 +1,5 @@
 """
-KSP Datathon 2026 — Synthetic FIR Data Generator
+KSP Datathon 2026 · Synthetic FIR Data Generator
 =================================================
 Generates realistic Karnataka Police FIR data matching the official ER schema,
 with three deliberately planted patterns for the demo:
@@ -297,14 +297,14 @@ def main():
 
     start, end = datetime(years[0], 1, 1), datetime(years[-1], 6, 30)
 
-    # P1 — the ring
+    # P1 | the ring
     for _ in range(RING_CASES):
         d = random.choice(RING_DISTRICTS)
         sub = random.choice(RING_SUBHEADS)
         members = random.sample(RING, k=random.choice([2, 3, 3, 4]))
         add_case(d, sub, rand_date(start, end), forced_accused=members)
 
-    # P3 — Hubballi burglary hotspot
+    # P3 | Hubballi burglary hotspot
     for _ in range(HOTSPOT_CASES):
         lat, lon = jitter(*HOTSPOT_CENTER, spread=0.012)
         add_case(HOTSPOT_DISTRICT, 7, rand_date(start, end), forced_latlon=(lat, lon))
@@ -360,8 +360,8 @@ def main():
     dump("ChargesheetDetails", ["CSID", "CaseMasterID", "csdate", "cstype", "PolicePersonID"], chargesheets)
 
     print("\nPlanted demo patterns:")
-    print(f"  P1 ring: {', '.join(r[0] for r in RING)} — {RING_CASES} cases in Bengaluru City + Ramanagara")
-    print(f"  P2 spike: Chain Snatching elevated in Oct–Dec every year")
+    print(f"  P1 ring: {', '.join(r[0] for r in RING)} · {RING_CASES} cases in Bengaluru City + Ramanagara")
+    print(f"  P2 spike: Chain Snatching elevated in Oct to Dec every year")
     print(f"  P3 hotspot: {HOTSPOT_CASES} burglaries clustered at {HOTSPOT_CENTER} (Hubballi old city)")
     print("Done.")
 

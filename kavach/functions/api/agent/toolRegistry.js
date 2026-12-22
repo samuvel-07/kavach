@@ -719,7 +719,7 @@ const TOOLS = [
       const scope = scopeParts.join(' · ') || 'Active Session Queries';
 
       const reportPreview = {
-        title: input.title || `KAVACH Intelligence Brief — ${scope}`,
+        title: input.title || `KAVACH Intelligence Brief | ${scope}`,
         generatedAt: new Date().toISOString(),
         scope,
         summary: mem?.lastResultRef?.summary || 'Generated from verified read-only session findings.',
@@ -815,7 +815,7 @@ const TOOLS = [
         readOnly: true,
         languages: ['en', 'kn'],
         summary: input.language === 'kn'
-          ? `ನಾನು KAVACH — ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪೊಲೀಸ್ ಓದುವ-ಮಾತ್ರ (read-only) ಗುಪ್ತಚರ ಸಹಾಯಕ. ನಿಮ್ಮ ಪಾತ್ರಕ್ಕೆ ${permitted.length} ಪರಿಕರಗಳು ಲಭ್ಯವಿವೆ: ಪ್ರಕರಣ ಎಣಿಕೆ, ಅವಧಿ ಹೋಲಿಕೆ, ಜಿಲ್ಲಾವಾರು ವಿಶ್ಲೇಷಣೆ, ನಕ್ಷೆ, ಚಾರ್ಟ್ ಮತ್ತು ವರದಿ ಪೂರ್ವವೀಕ್ಷಣೆ.`
+          ? `ನಾನು KAVACH | ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪೊಲೀಸ್ ಓದುವ-ಮಾತ್ರ (read-only) ಗುಪ್ತಚರ ಸಹಾಯಕ. ನಿಮ್ಮ ಪಾತ್ರಕ್ಕೆ ${permitted.length} ಪರಿಕರಗಳು ಲಭ್ಯವಿವೆ: ಪ್ರಕರಣ ಎಣಿಕೆ, ಅವಧಿ ಹೋಲಿಕೆ, ಜಿಲ್ಲಾವಾರು ವಿಶ್ಲೇಷಣೆ, ನಕ್ಷೆ, ಚಾರ್ಟ್ ಮತ್ತು ವರದಿ ಪೂರ್ವವೀಕ್ಷಣೆ.`
           : `KAVACH operates strictly read-only with ${permitted.length} authorized tools for your role (${ctx.user.role}): FIR search & counts, period comparisons, district/category aggregations, case status reconciliation, evidence retrieval, documented association lookup, filtered Map/Dashboard navigation, chart rendering, and governed report preview.`,
       };
     },

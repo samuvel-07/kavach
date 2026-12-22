@@ -12,9 +12,9 @@
 
 /**
  * @typedef {Object} Evidence
- * @property {string} type - e.g. "Knife", "CCTV", "Fingerprints", "DNA"
- * @property {string} status - e.g. "Collected", "Uploaded", "Matched"
- * @property {string} [detail] - e.g. "Forensic Complete", "4 Files", "98%"
+ * @property {string} type: e.g. "Knife", "CCTV", "Fingerprints", "DNA"
+ * @property {string} status: e.g. "Collected", "Uploaded", "Matched"
+ * @property {string} [detail]: e.g. "Forensic Complete", "4 Files", "98%"
  */
 
 /**
@@ -25,8 +25,8 @@
  * @property {string} gang
  * @property {boolean} repeatOffender
  * @property {number} cases
- * @property {string} risk - e.g. "High", "Medium"
- * @property {string} status - e.g. "Arrested", "Absconding"
+ * @property {string} risk: e.g. "High", "Medium"
+ * @property {string} status: e.g. "Arrested", "Absconding"
  */
 
 /**

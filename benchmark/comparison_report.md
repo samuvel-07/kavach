@@ -1,14 +1,14 @@
-# KAVACH 2.0 — Benchmark Comparison Report
+# KAVACH 2.0 | Benchmark Comparison Report
 
 > **Generated:** 2026-12-22T09:11:21.513Z
-> **Integrity Notice:** Different test sets and execution modes are explicitly separated — never compared as identical benchmarks.
+> **Integrity Notice:** Different test sets and execution modes are explicitly separated, never compared as identical benchmarks.
 
 ## 1. Hardware & Models
 - **CPU / RAM:** 13th Gen Intel(R) Core(TM) i5-13450HX (16 cores, 23.7 GB RAM)
 - **GPU:** NVIDIA GeForce RTX 4050 Laptop GPU (6141 MiB VRAM)
 - **Runtime:** Node v24.12.0 on win32 10.0.26300 (x64)
 - **Orchestrator:** Deterministic rule-based + validated JSON tool planner (no live QuickML creds in shell)
-- **LLM Provider:** Zoho QuickML GLM (unconfigured in current shell — live LLM evaluation pending .env)
+- **LLM Provider:** Zoho QuickML GLM (unconfigured in current shell, live LLM evaluation pending .env)
 - **ASR Engine:** faster-whisper base (cpu/int8)
 
 ## 2. Original 30-Case Suite (Historical Live LLM vs Stage 05 Offline Deterministic)
@@ -19,17 +19,17 @@
 | Updated Stage 05 (offline CSV) | Deterministic orchestrator (cross-table deferred to LLM) | 30 | 19 (10 deferred) | 63.3% overall / 95.0% handled | 3 ms | 0 ms | 19 ms |
 
 *Deferred / non-handled offline cases (11):*
-- **#2** `Which accused persons appear in more than one case?` — Check mismatch
-- **#8** `Show cases where the victim is a police officer` — Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
-- **#11** `How many accused are women?` — Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
-- **#13** `Which police station registered the most FIRs?` — Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
-- **#14** `How many arrests were made in 2025?` — Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
-- **#16** `Show cases involving accused named Chandru` — Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
-- **#17** `How many Zero FIR cases exist?` — Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
-- **#18** `What is the average age of accused persons?` — Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
-- **#23** `List cheating cases with accused older than 40` — Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
-- **#24** `How many complainants are farmers?` — Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
-- **#29** `Which investigating officers handled the most arrests?` — Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
+- **#2** `Which accused persons appear in more than one case?`: Check mismatch
+- **#8** `Show cases where the victim is a police officer`: Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
+- **#11** `How many accused are women?`: Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
+- **#13** `Which police station registered the most FIRs?`: Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
+- **#14** `How many arrests were made in 2025?`: Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
+- **#16** `Show cases involving accused named Chandru`: Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
+- **#17** `How many Zero FIR cases exist?`: Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
+- **#18** `What is the average age of accused persons?`: Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
+- **#23** `List cheating cases with accused older than 40`: Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
+- **#24** `How many complainants are farmers?`: Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
+- **#29** `Which investigating officers handled the most arrests?`: Requires live LLM->ZCQL (cross-table / unconfigured Zoho QuickML)
 
 ## 3. Expanded V2 Benchmark Suite (64 Ground-Truth Cases)
 
@@ -65,7 +65,7 @@
 - **Skipped CUDA Modes:** cuda/int8_float16, cuda/float16
 
 ## 5. Known Limitations
-- Historical 30-case baseline (2026-07-18) executed against remote Catalyst QuickML GLM; updated offline 30-case run executes against the Stage 04/05 deterministic orchestrator over synthetic CSVs — NOT directly equivalent benchmarks.
+- Historical 30-case baseline (2026-07-18) executed against remote Catalyst QuickML GLM; updated offline 30-case run executes against the Stage 04/05 deterministic orchestrator over synthetic CSVs, NOT directly equivalent benchmarks.
 - Cross-table queries in the original 30-case set (arrests, victim police, complainant occupation, IOID, average age, accused name) defer to live LLM->ZCQL and require rotated Zoho credentials in kavach/functions/api/.env.
 - Suite V2 currently has 64 independently verified cases (exceeds 50-case minimum; 200-case target tracked as future expansion).
 - Voice WER/CER measured on synthesized Windows System.Speech English fixtures (not live microphones or real spoken Kannada audio).

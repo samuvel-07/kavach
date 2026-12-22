@@ -449,8 +449,8 @@ export default function Composer({ value, onChange, onSend, onStop, loading, lan
               {transcribing
                 ? `${transportLabel ? `${transportLabel} · ` : ''}Transcribing & searching…`
                 : speechActive
-                  ? `${transportLabel} · Speaking detected — pause to auto-search`
-                  : `${transportLabel} · Listening — speak naturally`}
+                  ? `${transportLabel} · Speaking detected · pause to auto-search`
+                  : `${transportLabel} · Listening · speak naturally`}
             </span>
             {listening && (
               <span className="v2-mic-level" aria-hidden="true">

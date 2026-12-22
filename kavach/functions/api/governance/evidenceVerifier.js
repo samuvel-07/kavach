@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * KAVACH 2.0 — Stage 05 Evidence Verification Layer
+ * KAVACH 2.0 | Stage 05 Evidence Verification Layer
  *
  * Strictly verifies factual claims against authorized retrieved records and
  * deterministic calculations. Never fabricates percentage confidence scores.
@@ -44,7 +44,7 @@ const RESPONSIBLE_AI_NOTICE = Object.freeze({
   humanDecisionRequired: true,
   syntheticDataMode: true,
   statement:
-    'FIR entries reflect registered allegations under synthetic demonstration data, not court convictions. Co-occurrence denotes documented record association only — never guilt or predicted dangerousness. Final decisions remain with authorized officers.',
+    'FIR entries reflect registered allegations under synthetic demonstration data, not court convictions. Co-occurrence denotes documented record association only · never guilt or predicted dangerousness. Final decisions remain with authorized officers.',
 });
 
 function checkDateCoverage(appliedFilters, datasetDateRange) {

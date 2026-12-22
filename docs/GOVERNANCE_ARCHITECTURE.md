@@ -1,4 +1,4 @@
-# KAVACH 2.0 — Enterprise AI Governance Architecture
+# KAVACH 2.0 | Enterprise AI Governance Architecture
 
 > **Stage:** 05 (Controlled Execution, Evidence Verification, Policy Engine, Tamper-Evident Audit Trail & Responsible AI)
 > **Updated:** 2026-12-22
@@ -26,7 +26,7 @@ flowchart TD
 
 ---
 
-## 2. Part A — Evidence Verification Layer
+## 2. Part A | Evidence Verification Layer
 
 Implemented in [evidenceVerifier.js](file:///D:/HACKATHONS/DATATHON_ZOHO/Kavach/kavach/functions/api/governance/evidenceVerifier.js).
 
@@ -49,12 +49,12 @@ Each verification payload includes:
 
 ---
 
-## 3. Part B — Server-Side Policy Engine & HITL Approvals
+## 3. Part B | Server-Side Policy Engine & HITL Approvals
 
 Implemented in [policyEngine.js](file:///D:/HACKATHONS/DATATHON_ZOHO/Kavach/kavach/functions/api/governance/policyEngine.js).
 
 ### Operation Sensitivity Tiers
-Sensitivity labels classify **operation sensitivity** — **never** individual dangerousness.
+Sensitivity labels classify **operation sensitivity**: **never** individual dangerousness.
 
 | Level | Meaning | Examples |
 |---|---|---|
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 ---
 
-## 4. Part C — Tamper-Evident Audit Trail
+## 4. Part C | Tamper-Evident Audit Trail
 
 Implemented in [auditLedger.js](file:///D:/HACKATHONS/DATATHON_ZOHO/Kavach/kavach/functions/api/governance/auditLedger.js) using Node.js built-in `crypto` (SHA-256 + HMAC-SHA256).
 
@@ -96,11 +96,11 @@ Implemented in [auditLedger.js](file:///D:/HACKATHONS/DATATHON_ZOHO/Kavach/kavac
 - **Concurrency-safe ordering:** all appends pass through a serialized promise queue with monotonic `seq`.
 - **Checkpointing:** HMAC-SHA256 signed checkpoints anchor `lastSeq`, `lastDigest`, and `eventCount` (configure `AUDIT_CHECKPOINT_SECRET` in `.env` so checkpoint keys persist across restarts).
 - **Redaction policy:** recursively strips/masks `authorization`, `access_token`, `refresh_token`, `client_secret`, `api_key`, `password`, `secret`, `audio`, `wav`, `pcm`, `base64`, `cookie`, `victimName`, `complainantName`, and bearer strings before hashing/storage.
-- **Immutability disclaimer:** This design provides a **tamper-evident audit trail** — modifications, deletions, reordering, or checkpoint mismatches are detected by `verifyIntegrity()`. It is **not** independently enforced immutability; true immutability requires external WORM storage (e.g., S3 Object Lock or a separate-account append-only audit store).
+- **Immutability disclaimer:** This design provides a **tamper-evident audit trail**: modifications, deletions, reordering, or checkpoint mismatches are detected by `verifyIntegrity()`. It is **not** independently enforced immutability; true immutability requires external WORM storage (e.g., S3 Object Lock or a separate-account append-only audit store).
 
 ---
 
-## 5. Part D — Governance UI & API Endpoints
+## 5. Part D | Governance UI & API Endpoints
 
 - **Supervisor Console:** [GovernanceView.js](file:///D:/HACKATHONS/DATATHON_ZOHO/Kavach/kavach/kavach/src/GovernanceView.js) (Sidebar → *Operations → Governance*) with tabs for **Overview & Integrity**, **Approval Queue**, **Audit Events** (expandable digests + filters/search), and **Verification History**.
 - **Inline Verification Badges:** [VerificationBadge.js](file:///D:/HACKATHONS/DATATHON_ZOHO/Kavach/kavach/kavach/src/components/agent/VerificationBadge.js) shown on both `MessageCard.js` (Chat) and `VoiceView.js` (Voice).
@@ -115,7 +115,7 @@ Implemented in [auditLedger.js](file:///D:/HACKATHONS/DATATHON_ZOHO/Kavach/kavac
 
 ---
 
-## 6. Part E — Responsible AI Commitments
+## 6. Part E | Responsible AI Commitments
 
 1. **Allegations ≠ convictions:** FIR entries and chargesheet statuses are explicitly labeled as registered allegations, never convictions.
 2. **Association ≠ guilt:** Graph relationships expose documented co-occurrence counts only with an explicit non-prejudicial disclaimer.

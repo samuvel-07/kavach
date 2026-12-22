@@ -62,7 +62,7 @@ export default function ResultsTable({ rows, rowCount }) {
                 {cols.map(c => {
                   let val = String(row[c] ?? '');
                   if (LOOKUPS[c] && LOOKUPS[c][val]) {
-                    val = `${val} — ${LOOKUPS[c][val]}`;
+                    val = `${val} · ${LOOKUPS[c][val]}`;
                   }
                   return <td key={c} title={val}>{val}</td>;
                 })}

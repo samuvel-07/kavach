@@ -1,4 +1,4 @@
-# KAVACH 2.0 — Sanitized Health & Credential Diagnostic (NEVER prints secrets)
+# KAVACH 2.0 | Sanitized Health & Credential Diagnostic (NEVER prints secrets)
 # Run with: powershell -ExecutionPolicy Bypass -File .\check-health.ps1
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Write-Host "=== KAVACH 2.0 Health Diagnostic ===" -ForegroundColor Cyan
@@ -10,7 +10,7 @@ if (Test-Path $checkEnv) {
 }
 
 # 2. Frontend check
-Write-Host "`n--- Service Probes ---" -ForegroundColor Cyan
+Write-Host "`nService Probes" -ForegroundColor Cyan
 try {
   $fe = Invoke-WebRequest -Uri "http://localhost:3000/app/" -UseBasicParsing -TimeoutSec 4
   Write-Host "Frontend (/app/)             : HTTP $($fe.StatusCode)" -ForegroundColor Green

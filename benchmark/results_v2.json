@@ -11,7 +11,7 @@
   },
   "modelsUsed": {
     "orchestrator": "Deterministic rule-based + validated JSON tool planner (no live QuickML creds in shell)",
-    "llmProvider": "Zoho QuickML GLM (unconfigured in current shell — live LLM evaluation pending .env)",
+    "llmProvider": "Zoho QuickML GLM (unconfigured in current shell | live LLM evaluation pending .env)",
     "asrEngine": "faster-whisper base (cpu/int8)"
   },
   "baseline30Historical": {
@@ -1391,7 +1391,7 @@
     }
   },
   "limitations": [
-    "Historical 30-case baseline (2026-07-18) executed against remote Catalyst QuickML GLM; updated offline 30-case run executes against the Stage 04/05 deterministic orchestrator over synthetic CSVs — NOT directly equivalent benchmarks.",
+    "Historical 30-case baseline (2026-07-18) executed against remote Catalyst QuickML GLM; updated offline 30-case run executes against the Stage 04/05 deterministic orchestrator over synthetic CSVs | NOT directly equivalent benchmarks.",
     "Cross-table queries in the original 30-case set (arrests, victim police, complainant occupation, IOID, average age, accused name) defer to live LLM->ZCQL and require rotated Zoho credentials in kavach/functions/api/.env.",
     "Suite V2 currently has 64 independently verified cases (exceeds 50-case minimum; 200-case target tracked as future expansion).",
     "Voice WER/CER measured on synthesized Windows System.Speech English fixtures (not live microphones or real spoken Kannada audio).",

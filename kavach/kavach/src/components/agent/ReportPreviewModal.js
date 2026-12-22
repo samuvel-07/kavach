@@ -83,7 +83,7 @@ export default function ReportPreviewModal({
 
           {report.approvalRequired && (
             <div className="v2-callout warn">
-              <strong>Supervisor Export Approval Gate</strong> — This preview cites {report.evidenceCrimeNos?.length || 0} record IDs.
+              <strong>Supervisor Export Approval Gate</strong> · This preview cites {report.evidenceCrimeNos?.length || 0} record IDs.
               {approvalStatus && <span className="mono"> Status: {approvalStatus}</span>}
               {isSupervisor && report.approvalId && !approvalStatus && (
                 <div className="ag-rep-apr-row">

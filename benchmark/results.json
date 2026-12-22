@@ -96,7 +96,7 @@
       "q": "Which police station registered the most FIRs?",
       "ok": false,
       "ms": 8917,
-      "error": "I couldn't answer that reliably. Try rephrasing — for example, name the crime type, district, or time period explicitly."
+      "error": "I couldn't answer that reliably. Try rephrasing | for example, name the crime type, district, or time period explicitly."
     },
     {
       "id": 14,
@@ -201,7 +201,7 @@
       "q": "What's the weather in Bengaluru today?",
       "ok": true,
       "ms": 2183,
-      "error": "I couldn't answer that reliably. Try rephrasing — for example, name the crime type, district, or time period explicitly."
+      "error": "I couldn't answer that reliably. Try rephrasing | for example, name the crime type, district, or time period explicitly."
     },
     {
       "id": 29,

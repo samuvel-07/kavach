@@ -1,4 +1,4 @@
-/* KAVACH V2.0 — Stage 08 Voice Intelligence Workspace (Zero Overlap Layout) */
+/* KAVACH V2.0 | Stage 08 Voice Intelligence Workspace (Zero Overlap Layout) */
 
 .vw-page {
   overflow: hidden;
@@ -124,7 +124,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Dedicated normal-flow alert container — zero absolute positioning, zero overlap */
+/* Dedicated normal-flow alert container: zero absolute positioning, zero overlap */
 .vw-alerts {
   flex: 0 0 auto;
   width: 100%;

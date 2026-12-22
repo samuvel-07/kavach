@@ -56,7 +56,7 @@ function LoginGate() {
         </div>
         <div className="login-body">
           <h2>Authorized Access Only</h2>
-          <p>Karnataka State Police — Governed Intelligence Workspace</p>
+          <p>Karnataka State Police | Governed Intelligence Workspace</p>
           <p className="login-sub">
             Sign in with your authorized department credentials to access read-only FIR analytics, geospatial hotspots, and association intelligence.
           </p>
@@ -311,7 +311,7 @@ export default function App() {
         next[next.length - 1] = {
           role: 'assistant',
           code: 'NETWORK_ERROR',
-          error: 'Network interruption — check your connection or local server.',
+          error: 'Network interruption · check your connection or local server.',
           retryable: true,
           question: q,
         };

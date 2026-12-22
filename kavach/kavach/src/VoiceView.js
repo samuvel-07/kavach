@@ -73,9 +73,9 @@ export default function VoiceView({
 
   // Real measured telemetry only
   const [telemetry, setTelemetry] = useState({
-    asrModel: '—',
-    computeMode: '—',
-    vadBackend: '—',
+    asrModel: 'N/A',
+    computeMode: 'N/A',
+    vadBackend: 'N/A',
     ttsProvider: getTtsCapabilities().provider,
     sttLatencyMs: null,
     responseLatencyMs: null,
@@ -580,7 +580,7 @@ export default function VoiceView({
           setTelemetry(prev => ({
             ...prev,
             sttLatencyMs: msg.latencyMs ?? prev.sttLatencyMs,
-            computeMode: `${msg.device || '—'} / ${msg.computeType || '—'}`,
+            computeMode: `${msg.device || 'N/A'} / ${msg.computeType || 'N/A'}`,
             asrModel: msg.model || prev.asrModel,
           }));
           if (msg.text && autoSubmit && submitQueryRef.current) {
@@ -760,7 +760,7 @@ export default function VoiceView({
 
     // Priority 3: Opt-in Browser SpeechRecognition fallback
     if (allowBrowserSpeech && startBrowserSpeechFallback()) {
-      setTtsNotice('WS engine and Cloud STT offline — using Browser Speech Recognition.');
+      setTtsNotice('WS engine and Cloud STT offline · using Browser Speech Recognition.');
       return;
     }
 
@@ -827,7 +827,7 @@ export default function VoiceView({
             {partialText && <div className="vw-partial">“{partialText}”</div>}
           </div>
 
-          {/* Dedicated normal-flow alert container — NEVER overlaps buttons or orb */}
+          {/* Dedicated normal-flow alert container · NEVER overlaps buttons or orb */}
           {(error || ttsNotice || (!wsEngineReady && retryDelayMs > 0 && voiceMode === 'ws')) && (
             <div className="vw-alerts">
               {activeTransport === 'browser_speech' && (
@@ -849,7 +849,7 @@ export default function VoiceView({
               )}
               {!wsEngineReady && voiceMode === 'ws' && !error && !sessionActive && retryDelayMs > 0 && (
                 <div className="v2-callout warn vw-alert-box">
-                  <span>Voice WebSocket engine offline ({engineUrl}). Auto-retrying in {Math.round(retryDelayMs / 1000)}s — switch Live Mode to Auto for Cloud Auto-Stop VAD.</span>
+                  <span>Voice WebSocket engine offline ({engineUrl}). Auto-retrying in {Math.round(retryDelayMs / 1000)}s · switch Live Mode to Auto for Cloud Auto-Stop VAD.</span>
                 </div>
               )}
             </div>
@@ -939,8 +939,8 @@ export default function VoiceView({
             <div><span>Compute Mode</span><strong className="mono">{telemetry.computeMode}</strong></div>
             <div><span>VAD Backend</span><strong className="mono">{telemetry.vadBackend}</strong></div>
             <div><span>TTS Provider</span><strong className="mono">{telemetry.ttsProvider}</strong></div>
-            <div><span>STT Latency</span><strong className="mono">{telemetry.sttLatencyMs != null ? `${telemetry.sttLatencyMs} ms` : '—'}</strong></div>
-            <div><span>Response Latency</span><strong className="mono">{telemetry.responseLatencyMs != null ? `${telemetry.responseLatencyMs} ms` : '—'}</strong></div>
+            <div><span>STT Latency</span><strong className="mono">{telemetry.sttLatencyMs != null ? `${telemetry.sttLatencyMs} ms` : 'N/A'}</strong></div>
+            <div><span>Response Latency</span><strong className="mono">{telemetry.responseLatencyMs != null ? `${telemetry.responseLatencyMs} ms` : 'N/A'}</strong></div>
           </div>
 
           {/* Engine Mode + Endpoint Config */}
@@ -1001,7 +1001,7 @@ export default function VoiceView({
                 if (draftTranscript) setDraftTranscript(e.target.value);
                 else setTextOnlyInput(e.target.value);
               }}
-              placeholder="Speech transcript appears here — edit before submitting or type a text-only fallback query…"
+              placeholder="Speech transcript appears here · edit before submitting or type a text-only fallback query…"
               rows={3}
             />
             <button
@@ -1018,7 +1018,7 @@ export default function VoiceView({
               <strong>Conversation History ({turns.length})</strong>
             </div>
             {turns.length === 0 ? (
-              <div className="ai-recent-empty">Start a live session and speak naturally — KAVACH stops on pause and searches automatically.</div>
+              <div className="ai-recent-empty">Start a live session and speak naturally · KAVACH stops on pause and searches automatically.</div>
             ) : (
               turns.map((t, i) => (
                 <div key={t.id} className="voice-turn-card">

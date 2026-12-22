@@ -184,7 +184,7 @@ export default function AuditView() {
                     const isLedger = log.source === 'Ledger';
                     return (
                       <tr key={i}>
-                        <td className="mono txt-muted" style={{ whiteSpace: 'nowrap', fontSize: 11 }}>{log.timestamp || '—'}</td>
+                        <td className="mono txt-muted" style={{ whiteSpace: 'nowrap', fontSize: 11 }}>{log.timestamp || 'N/A'}</td>
                         <td>
                           <span className={`gov-sens-pill tone-${isLedger ? 'info' : 'muted'}`}>
                             {log.source || 'Datastore'}
@@ -194,7 +194,7 @@ export default function AuditView() {
                         <td style={{ maxWidth: 260, overflow: 'hidden', textOverflow: 'ellipsis' }} title={log.query}>{log.query}</td>
                         {hasSql && (
                           <td className="mono txt-muted" style={{ maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', fontSize: 11 }} title={log.sql}>
-                            {log.sql || '—'}
+                            {log.sql || 'N/A'}
                           </td>
                         )}
                         <td>
@@ -202,8 +202,8 @@ export default function AuditView() {
                             {log.status}
                           </span>
                         </td>
-                        <td className="mono">{log.rowCount ?? '—'}</td>
-                        <td className="mono txt-muted" style={{ whiteSpace: 'nowrap' }}>{log.executionTime || '—'}</td>
+                        <td className="mono">{log.rowCount ?? 'N/A'}</td>
+                        <td className="mono txt-muted" style={{ whiteSpace: 'nowrap' }}>{log.executionTime || 'N/A'}</td>
                       </tr>
                     );
                   })

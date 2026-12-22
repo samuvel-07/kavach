@@ -30,9 +30,9 @@ export default function SettingsView({
         <section className="set-card">
           <h3>Authenticated Profile</h3>
           <div className="set-kv-grid">
-            <div><span>Name</span><strong>{user?.name || '—'}</strong></div>
-            <div><span>Email</span><strong className="mono">{user?.email || '—'}</strong></div>
-            <div><span>Role</span><strong>{user?.role || '—'}</strong></div>
+            <div><span>Name</span><strong>{user?.name || 'N/A'}</strong></div>
+            <div><span>Email</span><strong className="mono">{user?.email || 'N/A'}</strong></div>
+            <div><span>Role</span><strong>{user?.role || 'N/A'}</strong></div>
             <div><span>Auth Source</span><strong className="mono">{user?.authSource || 'catalyst_session'}</strong></div>
           </div>
           <div className="set-row-actions">
@@ -45,7 +45,7 @@ export default function SettingsView({
           {user?.baseIsSupervisor && (
             <div className="set-pref-row" style={{ marginBottom: 14 }}>
               <div>
-                <strong>Demo Restricted Role — Lokesh</strong>
+                <strong>Demo Restricted Role | Lokesh</strong>
                 <span>
                   {user?.isDemoPreview
                     ? 'Currently viewing KAVACH as Lokesh (restricted from Analytics, AI Operations, Governance, Audit Log).'
@@ -144,9 +144,9 @@ export default function SettingsView({
           <h3>Service Diagnostics</h3>
           <div className="set-kv-grid">
             <div><span>API Status</span><strong className={health.apiOnline ? 'txt-success' : 'txt-danger'}>{health.apiOnline ? 'Online' : 'Offline'}</strong></div>
-            <div><span>API Version</span><strong className="mono">{health.version || '—'}</strong></div>
+            <div><span>API Version</span><strong className="mono">{health.version || 'N/A'}</strong></div>
             <div><span>AI Credentials</span><strong className={health.aiConfigured ? 'txt-success' : 'txt-warning'}>{health.aiConfigured ? 'Configured' : 'Missing in .env'}</strong></div>
-            <div><span>Last Checked</span><strong className="mono">{health.lastCheckedAt ? new Date(health.lastCheckedAt).toLocaleTimeString() : '—'}</strong></div>
+            <div><span>Last Checked</span><strong className="mono">{health.lastCheckedAt ? new Date(health.lastCheckedAt).toLocaleTimeString() : 'N/A'}</strong></div>
           </div>
         </section>
       </div>

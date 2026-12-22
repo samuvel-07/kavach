@@ -76,7 +76,7 @@ function percentile(sorted, p) {
       code: resp && resp.code,
       error: resp && resp.error,
     });
-    console.log(`${ok ? 'PASS' : 'FAIL'}  #${String(item.id).padStart(2)}  ${ms}ms  [${resp?.intent || '-'}] ${item.q.slice(0, 56)}`);
+    console.log(`${ok ? 'PASS' : 'FAIL'}  #${String(item.id).padStart(2)}  ${ms}ms  [${resp?.intent || 'N/A'}] ${item.q.slice(0, 56)}`);
     await new Promise(r => setTimeout(r, 800));
   }
 

@@ -1,4 +1,4 @@
-# KAVACH 2.0 — CTO & Enterprise AI Architect Demo Guide
+# KAVACH 2.0 | CTO & Enterprise AI Architect Demo Guide
 
 > **Status:** Draft aligned with current verified baseline (`2026-12-22`). Features marked *(Planned)* must NOT be claimed as live until completed and verified in `docs/IMPLEMENTATION_STATUS.md` and `docs/TEST_RESULTS.md`.
 
@@ -30,7 +30,7 @@
 - Switch to **Clusters** (`CL-01` cards) and **Roster** (sortable suspect table).
 
 ### C. Operational Intelligence Dashboard (`Dashboard`)
-- Open **Dashboard** → review 6 KPIs, monthly registration vs chargesheeted/heinous trend, case outcome donut, crime category pipeline, seasonal chain snatching (Oct–Dec highlight bands), top 10 police stations, and Recent FIRs ledger.
+- Open **Dashboard** → review 6 KPIs, monthly registration vs chargesheeted/heinous trend, case outcome donut, crime category pipeline, seasonal chain snatching (Oct to Dec highlight bands), top 10 police stations, and Recent FIRs ledger.
 - Filter by **Year = 2025** (`820` FIRs, `116` heinous, `38.7%` CS rate) or **click a district bar** to cross-filter the entire dashboard.
 - Click **Export CSV** to download the filtered district breakdown.
 
@@ -39,7 +39,7 @@
 - Submit a safe analytical question (e.g., `"Which district has the most cases?"` or `"Show chain snatching cases in Bengaluru City"`).
 - **Current baseline verified notes:** `"in 2025"` date parsing bug is **fixed** in Stage 01 (`14/14` tests) and mock `InvestigationWorkspace` has been removed from the chat path in Stage 02. Live LLM `/api/ask` queries still require rotated Zoho OAuth credentials in `kavach/functions/api/.env`.
 
-### E. Continuous Streaming Voice Engine (Stage 03 — Local Optional Sidecar)
+### E. Continuous Streaming Voice Engine (Stage 03 | Local Optional Sidecar)
 1. In a second terminal, launch the isolated Python 3.12 voice service (defaults strictly to `127.0.0.1:8010`, zero raw audio retained):
    ```powershell
    cd services/voice-engine
@@ -48,9 +48,9 @@
 2. Verify readiness: `curl http://127.0.0.1:8010/health` (confirms `vadBackend: "silero-onnx"`, `retainRawAudio: false`, and active `cpu/int8` or CUDA mode).
 3. Open **Voice Intelligence** in the sidebar → allow microphone access → speak naturally (auto VAD start/end, editable transcript, barge-in interrupt, honest text fallback when browser Kannada TTS voice is absent).
 4. If the local voice engine is stopped, the app degrades gracefully to **Zoho Zia WAV fallback** (when `.env` Zoho creds are populated) or **text-only mode**.
-5. *Caveat:* Physical microphone + real spoken Kannada + optional RTX 4050 CUDA wheels (`requirements-cuda.txt`) have **not** been tested yet; verified benchmarks cover CPU `int8` with synthesized English speech, noise, and silence (`384–490 ms`).
+5. *Caveat:* Physical microphone + real spoken Kannada + optional RTX 4050 CUDA wheels (`requirements-cuda.txt`) have **not** been tested yet; verified benchmarks cover CPU `int8` with synthesized English speech, noise, and silence (`384 to 490 ms`).
 
-### F. Controlled Agentic 6-Turn Conversation Flow (Stage 04 — Live in Chat & Voice)
+### F. Controlled Agentic 6-Turn Conversation Flow (Stage 04 | Live in Chat & Voice)
 Run these six prompts sequentially inside **one** Chat or Voice session (both share the same `sessionId`):
 1. `"How many robbery cases were registered in Bengaluru City during 2025?"` → `count_cases` (verified `5` FIRs on synthetic CSV) + expandable **Execution Timeline**.
 2. `"Compare that with the previous year."` → `compare_periods` (`2025: 5 vs 2024: 6 (-1, -16.7%)`).
@@ -69,8 +69,8 @@ Run these six prompts sequentially inside **one** Chat or Voice session (both sh
 
 ### H. AI Operations Dashboard & Benchmark V2 (Stage 06)
 1. Open **AI Operations** (Supervisor sidebar → *Operations → AI Operations*).
-2. Walk through **System**, **Voice**, **LLM**, **Database**, and **Governance** tabs — point out that unmeasured metrics (live TTFT, token utilization, live WER/CER) honestly show **"No measurements available"**.
-3. Open **Benchmark V2** tab to compare the **preserved historical 30-case baseline**, **updated 30-case offline orchestrator run**, and **64-case V2 ground-truth suite (`64/64 = 100.0%`)** — clearly separated so different execution modes are never conflated.
+2. Walk through **System**, **Voice**, **LLM**, **Database**, and **Governance** tabs, point out that unmeasured metrics (live TTFT, token utilization, live WER/CER) honestly show **"No measurements available"**.
+3. Open **Benchmark V2** tab to compare the **preserved historical 30-case baseline**, **updated 30-case offline orchestrator run**, and **64-case V2 ground-truth suite (`64/64 = 100.0%`)**: clearly separated so different execution modes are never conflated.
 
 ---
 

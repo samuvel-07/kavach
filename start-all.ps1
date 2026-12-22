@@ -1,4 +1,4 @@
-# KAVACH 2.0 — One-Click All-Services Startup & Health Check
+# KAVACH 2.0 | One-Click All-Services Startup & Health Check
 # Run with: powershell -ExecutionPolicy Bypass -File .\start-all.ps1
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path

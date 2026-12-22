@@ -1,8 +1,8 @@
 /**
- * KAVACH 2.0 — Shared Real-Time Voice Engine Utilities
+ * KAVACH 2.0 | Shared Real-Time Voice Engine Utilities
  *
  * Powers BOTH voice search surfaces (AI Assistant Composer & Voice Intelligence):
- *   1. Authenticated WebSocket streaming (services/voice-engine — Silero VAD + Faster-Whisper)
+ *   1. Authenticated WebSocket streaming (services/voice-engine: Silero VAD + Faster-Whisper)
  *   2. Real-time adaptive RMS VAD with automatic end-of-speech stop -> Cloud STT
  *      (works on Catalyst Cloud HTTPS where serverless functions cannot host WebSockets)
  *   3. Shared 16 kHz mono PCM / WAV encoding

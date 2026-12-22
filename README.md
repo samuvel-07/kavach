@@ -1,6 +1,6 @@
-# KAVACH — Crime Intelligence Platform
+# KAVACH | Crime Intelligence Platform
 
-**KAVACH** is an AI-powered crime intelligence platform built for the **Karnataka State Police** on **Zoho Catalyst**. It lets investigators and supervisors query structured FIR records in natural language (**English** and **Kannada**), inspect criminal networks, analyze spatial hotspots, monitor operational KPIs, and audit query activity — all from one dark command-center interface.
+**KAVACH** is an AI-powered crime intelligence platform built for the **Karnataka State Police** on **Zoho Catalyst**. It lets investigators and supervisors query structured FIR records in natural language (**English** and **Kannada**), inspect criminal networks, analyze spatial hotspots, monitor operational KPIs, and audit query activity, all from one dark command-center interface.
 
 ---
 
@@ -16,7 +16,7 @@
 ### 2. Criminal Network Intelligence (`Network`)
 - Built directly on live co-accused relationships across the FIR database (`4,142` indexed persons, `1,790` co-accused links, `326` repeat offenders, `300` cross-district subjects).
 - **Three analysis modes:**
-  - **Link Graph:** Interactive Cytoscape graph with risk-colored rings (`Low <40`, `Med 40–70`, `High >70`), neighborhood dimming, **Force / Radial / Grid** layouts, zoom/fit controls, and clickable edges revealing shared Crime Numbers.
+  - **Link Graph:** Interactive Cytoscape graph with risk-colored rings (`Low <40`, `Med 40 to 70`, `High >70`), neighborhood dimming, **Force / Radial / Grid** layouts, zoom/fit controls, and clickable edges revealing shared Crime Numbers.
   - **Clusters:** Connected-component syndicate cards (`CL-01`, etc.) summarizing peak risk, shared FIRs, heinous count, districts, and members with **Focus in Graph**.
   - **Roster:** Sortable, filterable suspect intelligence table with risk bars and quick graph focus.
 - **Dossier & Link Inspector Panel:** Displays subject metrics, active jurisdictions, clickable linked co-accused, and reverse-chronological FIR history wired straight to Chat.
@@ -38,7 +38,7 @@
   - Case outcome donut chart with centered total and exact count/% legend
   - Top 10 crime categories resolution pipeline
   - Top 10 districts by volume (click any bar to cross-filter)
-  - Chain snatching seasonal pattern (Oct–Dec high-risk bands highlighted)
+  - Chain snatching seasonal pattern (Oct to Dec high-risk bands highlighted)
   - Top 10 police stations ranked table with chargesheet rate bars
   - Searchable **Recent Registered FIRs** ledger with **Investigate** buttons linked to Chat
 
@@ -152,7 +152,7 @@ Configure these in your Catalyst function environment (do not commit real secret
    ```
 3. Open **http://localhost:3000/app/** in your browser and sign in with **Zoho**.
 
-> **Note on microphone access:** Browsers restrict `getUserMedia` to secure contexts. Use `http://localhost:3000/app/` (or HTTPS in deployment) — microphone recording will be blocked on plain `http://<LAN-IP>:3000`.
+> **Note on microphone access:** Browsers restrict `getUserMedia` to secure contexts. Use `http://localhost:3000/app/` (or HTTPS in deployment): microphone recording will be blocked on plain `http://<LAN-IP>:3000`.
 
 ### Build for Production
 ```powershell

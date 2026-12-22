@@ -3,13 +3,13 @@
 const crypto = require('crypto');
 
 /**
- * KAVACH 2.0 — Stage 05 Server-Side Governance Policy Engine & Bound HITL Approvals
+ * KAVACH 2.0 | Stage 05 Server-Side Governance Policy Engine & Bound HITL Approvals
  *
  * Operation sensitivity classifies OPERATION sensitivity (NOT individual dangerousness):
- *   LOW     - Authorized aggregate analytics / capabilities / filtered map view
- *   MEDIUM  - Authorized detailed case retrieval / documented association lookup / dashboard
- *   HIGH    - Sensitive exports & cross-scope requests (require human approval)
- *   BLOCKED - Unauthorized requests, DB modification via AI, guilt/criminality predictions,
+ *   LOW:     Authorized aggregate analytics / capabilities / filtered map view
+ *   MEDIUM:  Authorized detailed case retrieval / documented association lookup / dashboard
+ *   HIGH:    Sensitive exports & cross-scope requests (require human approval)
+ *   BLOCKED: Unauthorized requests, DB modification via AI, guilt/criminality predictions,
  *             or unsupported identity merging
  */
 

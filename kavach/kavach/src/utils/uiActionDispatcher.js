@@ -1,5 +1,5 @@
 /**
- * KAVACH 2.0 — Strict Allowlisted UI Action Dispatcher
+ * KAVACH 2.0 | Strict Allowlisted UI Action Dispatcher
  * Rejects any action type outside ALLOWED_UI_ACTIONS or unsafe payloads.
  * Never executes arbitrary JavaScript or unrestricted navigation.
  */

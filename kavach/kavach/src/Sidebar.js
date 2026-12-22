@@ -96,7 +96,7 @@ export default function Sidebar({ active, onNav, allowedPages, open, collapsed, 
                   key={item.id}
                   className={`v2-sb-item ${isActive ? 'active' : ''} ${!allowed ? 'locked' : ''}`}
                   onClick={() => handleSelect(item.id)}
-                  title={!allowed ? `${item.label} — requires Supervisor role` : item.label}
+                  title={!allowed ? `${item.label} · requires Supervisor role` : item.label}
                   aria-current={isActive ? 'page' : undefined}
                 >
                   <Icon size={16} className="v2-sb-icon" />

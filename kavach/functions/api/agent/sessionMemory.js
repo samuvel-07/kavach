@@ -148,7 +148,7 @@ function shiftYearRange(range, deltaYears) {
   if (!Number.isFinite(fromYear) || !Number.isFinite(toYear)) return null;
   const nf = String(fromYear + deltaYears).padStart(4, '0') + range.from.slice(4);
   const nt = String(toYear + deltaYears).padStart(4, '0') + range.to.slice(4);
-  return { from: nf, to: nt, label: fromYear === toYear ? String(fromYear + deltaYears) : `${fromYear + deltaYears}–${toYear + deltaYears}` };
+  return { from: nf, to: nt, label: fromYear === toYear ? String(fromYear + deltaYears) : `${fromYear + deltaYears} to ${toYear + deltaYears}` };
 }
 
 function getLastMonthRange(datasetDateRange) {

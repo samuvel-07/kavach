@@ -192,7 +192,7 @@ function requireAdminKey(req, res) {
     res.status(403).json({
       code: 'FORBIDDEN',
       error: !config.adminKey
-        ? 'Admin routes disabled — configure KAVACH_ADMIN_KEY in environment.'
+        ? 'Admin routes disabled · configure KAVACH_ADMIN_KEY in environment.'
         : 'Invalid admin key.',
     });
     return false;

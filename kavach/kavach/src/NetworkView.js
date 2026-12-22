@@ -670,7 +670,7 @@ export default function NetworkView({ onAskCase, chatRows }) {
 
       {/* Documented Association Notice */}
       <div className="net-ethics-note" role="note">
-        Documented FIR co-occurrence associations only — does not establish criminal guilt or predict individual conduct.
+        Documented FIR co-occurrence associations only · does not establish criminal guilt or predict individual conduct.
       </div>
 
       {/* Main Workspace */}
@@ -692,7 +692,7 @@ export default function NetworkView({ onAskCase, chatRows }) {
             {/* Graph Legend */}
             <div className="net-graph-legend" aria-label="Association tier legend">
               <span className="net-gl-item"><i style={{ borderColor: '#ef4444' }} />Elevated (&gt;70)</span>
-              <span className="net-gl-item"><i style={{ borderColor: '#f59e0b' }} />Moderate (40–70)</span>
+              <span className="net-gl-item"><i style={{ borderColor: '#f59e0b' }} />Moderate (40 to 70)</span>
               <span className="net-gl-item"><i style={{ borderColor: '#3b82f6' }} />Baseline (&lt;40)</span>
               {chatHighlightSet.size > 0 && (
                 <span className="net-gl-item"><i style={{ borderColor: '#22d3ee' }} />Chat Context</span>
@@ -803,11 +803,11 @@ export default function NetworkView({ onAskCase, chatRows }) {
                           <strong>{n.name}</strong>
                         </div>
                       </td>
-                      <td className="mono">{n.age || '—'}</td>
+                      <td className="mono">{n.age || 'N/A'}</td>
                       <td className="mono">{n.caseCount}</td>
                       <td className={`mono ${n.heinousCount > 0 ? 'txt-danger' : 'txt-muted'}`}>{n.heinousCount}</td>
                       <td className="mono">{(associatesByNode[n.id] || []).length}</td>
-                      <td className="txt-muted">{n.districts?.length ? n.districts.slice(0, 2).join(', ') + (n.districts.length > 2 ? ` +${n.districts.length - 2}` : '') : '—'}</td>
+                      <td className="txt-muted">{n.districts?.length ? n.districts.slice(0, 2).join(', ') + (n.districts.length > 2 ? ` +${n.districts.length - 2}` : '') : 'N/A'}</td>
                       <td>
                         <div className="risk-cell">
                           <div className="risk-mini-bar"><div style={{ width: `${n.risk}%`, background: riskColor(n.risk) }} /></div>
@@ -838,7 +838,7 @@ export default function NetworkView({ onAskCase, chatRows }) {
                 <div>
                   <h3>{selectedNode.name}</h3>
                   <span className="dossier-sub">
-                    Age {selectedNode.age || '—'} · <strong style={{ color: riskColor(selectedNode.risk) }}>{riskLabel(selectedNode.risk)} Co-Occur.</strong>
+                    Age {selectedNode.age || 'N/A'} · <strong style={{ color: riskColor(selectedNode.risk) }}>{riskLabel(selectedNode.risk)} Co-Occur.</strong>
                   </span>
                 </div>
               </div>

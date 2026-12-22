@@ -1,4 +1,4 @@
-# KAVACH 2.0 — One-Click Local Voice Engine Startup (localhost only)
+# KAVACH 2.0 | One-Click Local Voice Engine Startup (localhost only)
 # Run with: powershell -ExecutionPolicy Bypass -File .\start-voice.ps1
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path

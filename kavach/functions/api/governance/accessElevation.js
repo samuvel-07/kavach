@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * KAVACH 2.0 — Role-Based Access Elevation & OTP Approval Store
+ * KAVACH 2.0 | Role-Based Access Elevation & OTP Approval Store
  *
  * Security properties:
  * - Restricted users cannot access Analytics, AI Operations, Governance, or Audit Log.
@@ -270,7 +270,7 @@ class AccessElevationStore {
         return {
           ok: false,
           code: 'OTP_LOCKED',
-          error: 'Maximum OTP attempts exceeded. Request locked — submit a new request.',
+          error: 'Maximum OTP attempts exceeded. Request locked · submit a new request.',
           attemptsLeft: 0,
         };
       }

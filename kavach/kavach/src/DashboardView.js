@@ -276,8 +276,8 @@ export default function DashboardView({ onAskCase, presetFilters = null }) {
           />
           <KpiCard
             label="Peak District"
-            value={summary.topDistrict || '—'}
-            sub={total > 0 ? `${fmt(summary.topDistrictCount)} FIRs (${((summary.topDistrictCount / total) * 100).toFixed(1)}%)` : '—'}
+            value={summary.topDistrict || 'N/A'}
+            sub={total > 0 ? `${fmt(summary.topDistrictCount)} FIRs (${((summary.topDistrictCount / total) * 100).toFixed(1)}%)` : 'N/A'}
             tone="default"
           />
         </div>
@@ -290,7 +290,7 @@ export default function DashboardView({ onAskCase, presetFilters = null }) {
                 <h4>FIR Registration &amp; Resolution Trend</h4>
                 <span className="dash-card-cap">Monthly volume vs chargesheeted and heinous cases</span>
               </div>
-              {summary.peakMonth && summary.peakMonth !== '—' && (
+              {summary.peakMonth && summary.peakMonth !== 'N/A' && (
                 <span className="dash-pill">Peak: {summary.peakMonth} ({fmt(summary.peakCount)})</span>
               )}
             </div>
@@ -418,7 +418,7 @@ export default function DashboardView({ onAskCase, presetFilters = null }) {
             <div className="dash-card-head-row">
               <div>
                 <h4>Chain Snatching Seasonal Pattern</h4>
-                <span className="dash-card-cap">Shaded windows mark Oct–Dec high-risk season</span>
+                <span className="dash-card-cap">Shaded windows mark Oct to Dec high-risk season</span>
               </div>
               {peakSnatch && (
                 <span className="dash-pill dash-pill-cyan">Peak: {peakSnatch.month} ({peakSnatch.cases})</span>
@@ -528,7 +528,7 @@ export default function DashboardView({ onAskCase, presetFilters = null }) {
                         </span>
                       </td>
                       <td>{c.district}</td>
-                      <td className="txt-muted">{c.station || '—'}</td>
+                      <td className="txt-muted">{c.station || 'N/A'}</td>
                       <td>
                         <span className="status-pill" style={{ color: sm.color, borderColor: `${sm.color}44` }}>
                           {sm.name}

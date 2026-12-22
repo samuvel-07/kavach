@@ -1,5 +1,5 @@
 /* ============================================================
-   KAVACH V2.0 — Enterprise Intelligence Workspace Styles
+   KAVACH V2.0 | Enterprise Intelligence Workspace Styles
    Loaded after tokens.css and theme.css
    ============================================================ */
 
@@ -1552,7 +1552,7 @@ a:focus-visible {
 }
 
 /* ============================================================
-   Stage 04 — Agent Execution Timeline, Chart Card, Report Modal
+   Stage 04 · Agent Execution Timeline, Chart Card, Report Modal
    ============================================================ */
 
 .ag-timeline-wrap {
@@ -1781,7 +1781,7 @@ a:focus-visible {
 }
 
 /* ============================================================
-   Stage 05 — Evidence Verification Badge & Governance Console
+   Stage 05 · Evidence Verification Badge & Governance Console
    ============================================================ */
 
 .gov-ver-wrap {
@@ -1945,7 +1945,7 @@ a:focus-visible {
 }
 
 /* ============================================================
-   Stage 08 — Unclipped Composer Alerts & Evidence Pagination
+   Stage 08 · Unclipped Composer Alerts & Evidence Pagination
    ============================================================ */
 
 .v2-composer-alert {

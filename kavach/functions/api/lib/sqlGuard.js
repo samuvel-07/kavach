@@ -49,7 +49,7 @@ function validateSQL(sql, { maxRows = config.limits.maxRows } = {}) {
   }
 
   if (/\bJOIN\b/i.test(s)) {
-    throw new KavachError('INVALID_QUESTION', 'JOINs are not supported in ZCQL — use a single table or one-level subquery.', { status: 422 });
+    throw new KavachError('INVALID_QUESTION', 'JOINs are not supported in ZCQL · use a single table or one-level subquery.', { status: 422 });
   }
 
   if (s.includes(';')) {

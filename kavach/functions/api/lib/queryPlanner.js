@@ -61,7 +61,7 @@ function compileFilter(table, f) {
 
   if (op === 'IN') {
     if (!Array.isArray(f.value) || f.value.length === 0 || f.value.length > 50) {
-      throw new KavachError('INVALID_QUESTION', 'IN filter requires 1–50 values.', { status: 422 });
+      throw new KavachError('INVALID_QUESTION', 'IN filter requires 1 to 50 values.', { status: 422 });
     }
     const items = f.value.map(v => formatLiteral(v, f.column)).join(', ');
     return `${colRef} IN (${items})`;

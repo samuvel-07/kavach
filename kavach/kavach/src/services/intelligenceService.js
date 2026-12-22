@@ -5,7 +5,7 @@
 
 /**
  * Generate intelligence insights from message data.
- * @param {Object} msg - The message object containing answer, rows, sql, etc.
+ * @param {Object} msg: The message object containing answer, rows, sql, etc.
  * @returns {Promise<{insights: import('../types/intelligence').IntelligenceInsight[], questions: string[]}>}
  */
 const API_BASE = '';

@@ -1,10 +1,10 @@
 'use strict';
 
 /**
- * KAVACH 2.0 — Stage 06 Reproducible Evaluation & Benchmark V2 Runner
+ * KAVACH 2.0 | Stage 06 Reproducible Evaluation & Benchmark V2 Runner
  *
  * Preserves benchmark/questions.json and benchmark/results.json untouched.
- * Never treats SQL execution alone as correctness — validates independently
+ * Never treats SQL execution alone as correctness: validates independently
  * against deterministic reference queries computed directly from the synthetic CSVs.
  *
  * Produces:
@@ -353,7 +353,7 @@ async function main() {
     hardware,
     modelsUsed: {
       orchestrator: 'Deterministic rule-based + validated JSON tool planner (no live QuickML creds in shell)',
-      llmProvider: 'Zoho QuickML GLM (unconfigured in current shell — live LLM evaluation pending .env)',
+      llmProvider: 'Zoho QuickML GLM (unconfigured in current shell · live LLM evaluation pending .env)',
       asrEngine: voiceBench?.summary ? `${voiceBench.summary.model} (${voiceBench.summary.device}/${voiceBench.summary.computeType})` : 'Not run',
     },
     baseline30Historical,
@@ -361,7 +361,7 @@ async function main() {
     suiteV2,
     voiceBench,
     limitations: [
-      'Historical 30-case baseline (2026-07-18) executed against remote Catalyst QuickML GLM; updated offline 30-case run executes against the Stage 04/05 deterministic orchestrator over synthetic CSVs — NOT directly equivalent benchmarks.',
+      'Historical 30-case baseline (2026-07-18) executed against remote Catalyst QuickML GLM; updated offline 30-case run executes against the Stage 04/05 deterministic orchestrator over synthetic CSVs · NOT directly equivalent benchmarks.',
       'Cross-table queries in the original 30-case set (arrests, victim police, complainant occupation, IOID, average age, accused name) defer to live LLM->ZCQL and require rotated Zoho credentials in kavach/functions/api/.env.',
       'Suite V2 currently has 64 independently verified cases (exceeds 50-case minimum; 200-case target tracked as future expansion).',
       'Voice WER/CER measured on synthesized Windows System.Speech English fixtures (not live microphones or real spoken Kannada audio).',
@@ -378,10 +378,10 @@ async function main() {
     .map(([cat, s]) => `| ${cat} | ${s.passed} / ${s.total} | ${((100 * s.passed) / s.total).toFixed(1)}% |`)
     .join('\n');
 
-  const md = `# KAVACH 2.0 — Benchmark Comparison Report
+  const md = `# KAVACH 2.0 | Benchmark Comparison Report
 
 > **Generated:** ${payload.ranAt}
-> **Integrity Notice:** Different test sets and execution modes are explicitly separated — never compared as identical benchmarks.
+> **Integrity Notice:** Different test sets and execution modes are explicitly separated · never compared as identical benchmarks.
 
 ## 1. Hardware & Models
 - **CPU / RAM:** ${hardware.cpu} (${hardware.logicalCores} cores, ${hardware.totalRamGb} GB RAM)
@@ -399,7 +399,7 @@ async function main() {
 | Updated Stage 05 (offline CSV) | Deterministic orchestrator (cross-table deferred to LLM) | ${updated30Offline.summary.total} | ${updated30Offline.summary.passed} (${updated30Offline.summary.deferredToLlm} deferred) | ${updated30Offline.summary.accuracy} overall / ${updated30Offline.summary.handledOnlyAccuracy} handled | ${updated30Offline.summary.avgLatencyMs} ms | ${updated30Offline.summary.p50LatencyMs} ms | ${updated30Offline.summary.p95LatencyMs} ms |
 
 *Deferred / non-handled offline cases (${failed30.length}):*
-${failed30.map(r => `- **#${r.id}** \`${r.q}\` — ${r.note}`).join('\n') || '- None'}
+${failed30.map(r => `- **#${r.id}** \`${r.q}\` · ${r.note}`).join('\n') || '- None'}
 
 ## 3. Expanded V2 Benchmark Suite (${suiteV2.summary.total} Ground-Truth Cases)
 

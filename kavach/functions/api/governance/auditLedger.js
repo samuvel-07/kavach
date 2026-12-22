@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 /**
- * KAVACH 2.0 — Stage 05 Tamper-Evident Append-Only Audit Trail
+ * KAVACH 2.0 | Stage 05 Tamper-Evident Append-Only Audit Trail
  *
  * Uses Node.js built-in SHA-256 + HMAC-SHA256 checkpoints with deterministic
  * canonical serialization and promise-serialized concurrency-safe ordering.

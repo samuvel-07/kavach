@@ -1,5 +1,5 @@
 /* ============================================================
-   KAVACH — Design System (theme.css)
+   KAVACH | Design System (theme.css)
    Dark command-center aesthetic
    ============================================================ */
 
@@ -672,7 +672,7 @@ a:hover { color: var(--accent-hover); }
 @keyframes toastOut { to { opacity: 0; transform: translateX(-50%) translateY(12px); } }
 
 /* ============================================================
-   UX PASS — accessibility, badges, tech details
+   UX PASS · accessibility, badges, tech details
    ============================================================ */
 
 /* Focus rings (visible keyboard focus) */
@@ -2061,7 +2061,7 @@ textarea:focus-visible { outline: none; } /* handled by composer-box:focus-withi
 
 
 /* ============================================================
-   KAVACH INTELLIGENCE SUITE — PRO UPGRADE (Map, Network, Dashboard)
+   KAVACH INTELLIGENCE SUITE · PRO UPGRADE (Map, Network, Dashboard)
    ============================================================ */
 
 .main-area,

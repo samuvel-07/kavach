@@ -89,7 +89,7 @@ function deterministicClassify(question, history = []) {
     return { intent: 'CLARIFICATION_REQUIRED', confidence: 0.72, method: 'deterministic', reason: 'Short non-domain input' };
   }
 
-  return null; // Ambiguous — allow structured LLM classification
+  return null; // Ambiguous · allow structured LLM classification
 }
 
 const CLASSIFIER_SYSTEM_PROMPT = `Classify the user's message to the Karnataka State Police KAVACH FIR Assistant into strictly ONE JSON object:
@@ -137,7 +137,7 @@ async function classifyIntent(question, history = [], llmCall = null) {
     intent: 'CLARIFICATION_REQUIRED',
     confidence: 0.5,
     method: 'fallback',
-    reason: 'Ambiguous request — please specify crime type, district, or date range.',
+    reason: 'Ambiguous request · please specify crime type, district, or date range.',
   };
 }
 
@@ -164,12 +164,12 @@ function buildConversationalResponse(intent, language = 'en', reason = '') {
       };
     case 'MAP_NAVIGATION':
       return {
-        answer: 'Opening the Geospatial Crime Map — use Density, Hybrid, or Points mode to inspect hotspots across all 31 districts.',
+        answer: 'Opening the Geospatial Crime Map · use Density, Hybrid, or Points mode to inspect hotspots across all 31 districts.',
         action: { type: 'navigate', page: 'map' },
       };
     case 'GRAPH_NAVIGATION':
       return {
-        answer: 'Opening Network Intelligence — use Link Graph, Clusters, or Roster to inspect co-accused syndicates and shared FIRs.',
+        answer: 'Opening Network Intelligence · use Link Graph, Clusters, or Roster to inspect co-accused syndicates and shared FIRs.',
         action: { type: 'navigate', page: 'network' },
       };
     case 'REPORT_REQUEST':
@@ -181,7 +181,7 @@ function buildConversationalResponse(intent, language = 'en', reason = '') {
       return {
         answer: reason && reason !== 'Empty input'
           ? `Could you clarify what you want to investigate? (${reason}) Try naming a crime type (e.g., robbery, chain snatching), district (e.g., Bengaluru City, Hubballi City), year (e.g., 2025), or a specific CrimeNo.`
-          : 'Could you clarify your question? Try specifying a crime type, district, year, or CrimeNo — for example: "How many robbery cases were registered in 2025?"',
+          : 'Could you clarify your question? Try specifying a crime type, district, year, or CrimeNo · for example: "How many robbery cases were registered in 2025?"',
       };
     case 'UNSUPPORTED_REQUEST':
       return {

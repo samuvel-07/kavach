@@ -4,11 +4,11 @@ const fs = require('fs');
 const path = require('path');
 
 /**
- * KAVACH 2.0 — Stage 06 Real Runtime Telemetry Store (MLOps / LLMOps)
+ * KAVACH 2.0 | Stage 06 Real Runtime Telemetry Store (MLOps / LLMOps)
  *
  * Strictly records ACTUAL measured runtime observations.
  * Returns null for metrics with zero samples so the UI honestly renders
- * "No measurements available" — never fabricates data.
+ * "No measurements available": never fabricates data.
  */
 
 const MAX_SAMPLES = 500;

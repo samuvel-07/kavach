@@ -297,7 +297,7 @@ export default function GovernanceView() {
                 <li>Never infers guilt from co-occurrence graph associations or predicts individual criminality.</li>
                 <li>Blocks automatic identity merging across records without verified identifiers.</li>
                 <li>Preserves human decision-making with single-use, parameter-bound Supervisor approvals.</li>
-                <li>Uses a <strong>tamper-evident hash chain</strong> (SHA-256 + HMAC checkpoints) — not independently enforced WORM immutability.</li>
+                <li>Uses a <strong>tamper-evident hash chain</strong> (SHA-256 + HMAC checkpoints) · not independently enforced WORM immutability.</li>
                 <li>Redacts raw audio, access tokens, secrets, and unnecessary personal identifiers before logging.</li>
                 <li>Operates strictly on synthetic FIR demonstration records.</li>
               </ul>
@@ -372,7 +372,7 @@ export default function GovernanceView() {
                       <td><span className={`v2-verify-pill tone-${r.status === 'PENDING' ? 'warn' : r.status === 'APPROVED_OTP_SENT' ? 'info' : r.status === 'CONSUMED' ? 'ok' : r.status === 'REJECTED' || r.status === 'LOCKED' ? 'err' : 'muted'}`}>{r.status}</span></td>
                       <td><div>{r.requesterName}</div><div className="mono txt-muted" style={{ fontSize: 11 }}>{r.requesterEmail}</div></td>
                       <td className="mono">{r.targetGmail}</td>
-                      <td>{r.reason || '—'}</td>
+                      <td>{r.reason || 'N/A'}</td>
                       <td className="mono txt-muted">
                         {r.otpExpiresAt ? new Date(r.otpExpiresAt).toLocaleTimeString() : new Date(r.requestExpiresAt).toLocaleTimeString()}
                         {r.attemptsUsed > 0 ? ` · ${r.attemptsUsed}/${r.maxAttempts}` : ''}
@@ -473,7 +473,7 @@ export default function GovernanceView() {
                       <td><span className={`gov-sens-pill tone-${SENS_TONE[a.sensitivity] || 'warn'}`}>{a.sensitivity}</span></td>
                       <td>{a.operation} ({String(a.format || 'pdf').toUpperCase()})</td>
                       <td className="mono">{a.recordCount}</td>
-                      <td className="mono txt-muted">{a.expiresAt ? new Date(a.expiresAt).toLocaleTimeString() : '—'}</td>
+                      <td className="mono txt-muted">{a.expiresAt ? new Date(a.expiresAt).toLocaleTimeString() : 'N/A'}</td>
                       <td className="mono txt-muted" title={a.bindingDigest}>{(a.bindingDigest || '').slice(0, 10)}…</td>
                       <td>
                         {a.status === 'PENDING' ? (
@@ -602,8 +602,8 @@ export default function GovernanceView() {
                     <td className="mono txt-muted">{new Date(v.verifiedAt).toLocaleString()}</td>
                     <td><span className={`v2-verify-pill tone-${v.valid ? 'ok' : 'err'}`}>{v.status}</span></td>
                     <td className="mono">{v.eventCount}</td>
-                    <td className="mono">{v.checkpointMatch == null ? '—' : v.checkpointMatch ? 'MATCH' : 'MISMATCH'}</td>
-                    <td className="mono">{v.brokenAtSeq ?? '—'}</td>
+                    <td className="mono">{v.checkpointMatch == null ? 'N/A' : v.checkpointMatch ? 'MATCH' : 'MISMATCH'}</td>
+                    <td className="mono">{v.brokenAtSeq ?? 'N/A'}</td>
                     <td>{v.checkedByRole}</td>
                     <td>{v.reason}</td>
                   </tr>

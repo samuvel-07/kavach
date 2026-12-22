@@ -1,4 +1,4 @@
-# KAVACH 2.0 — Test & Benchmark Results
+# KAVACH 2.0 | Test & Benchmark Results
 
 > **Policy:** Only executed, verified results are recorded here. Historical artifacts are clearly labeled as historical.
 
@@ -35,10 +35,10 @@
 
 | Test Audio | `language` | HTTP | Time | Result |
 |---|---|---|---|---|
-| No file | — | `400` | fast | `{"error":"No file provided"}` |
+| No file |, | `400` | fast | `{"error":"No file provided"}` |
 | `test.webm` | `en` | `500` | fast | Zia rejected: `INVALID_FILE_EXTENSION` |
 | `test.mp4` | `en` | `500` | fast | Zia rejected: `INVALID_FILE_EXTENSION` |
-| Silent `16kHz` mono `.wav` | `en` / `kn` / `hi` | `200` | `12–17 ms` | `{"status":"success","text":""}` |
+| Silent `16kHz` mono `.wav` | `en` / `kn` / `hi` | `200` | `12 to 17 ms` | `{"status":"success","text":""}` |
 | Synthesized EN speech `16kHz` mono `.wav` | `en` | `200` | `760 ms` | Exact transcript: `"How many robbery cases were registered in 2025?"` |
 | Same EN speech `.wav` | `kn` | `200` | `176 ms` | `"how many robbery cases were registered in twenty twenty five"` (real spoken Kannada **not yet tested**) |
 
@@ -76,7 +76,7 @@ From `benchmark/results.json` (file timestamp `2026-07-18`, run against remote C
 | Live unauthenticated guards | `GET /api/me`, `POST /api/ask`, `GET /api/stats`, `GET /api/audit` | `401` | **PASS** | All returned `{"code":"UNAUTHORIZED",...}` with `X-Request-Id`. |
 | Live disabled/protected endpoints | `GET /api/create-demo-user`, `GET /admin/counts?key=<old>` | `403` | **PASS** | Demo registration disabled; old hardcoded admin key rejected. |
 | Live `CaseMaster` vs `ChargesheetDetails` reconciliation | `/api/stats` (pre-Stage-01-auth) + CSV check | `200` | **PASS** | `CaseMaster`: `1=1124, 2=861, 3=177, 4=475, 5=363` (sum `3000`). `ChargesheetDetails`: `A=1224 (861+363), B=177, C=475` (sum `1876`). Closed unresolved = `652` (`475+177`). |
-| Live `AuditLog` write check | User browser `POST /api/ask` (observed in `task-149.log`) | — | **Permission Gap** | `[AuditLog] Write skipped: No privileges to perform this action.` Catalyst Datastore table permissions need `Insert` enabled for App User (or admin-scoped write in Stage 05). |
+| Live `AuditLog` write check | User browser `POST /api/ask` (observed in `task-149.log`) |, | **Permission Gap** | `[AuditLog] Write skipped: No privileges to perform this action.` Catalyst Datastore table permissions need `Insert` enabled for App User (or admin-scoped write in Stage 05). |
 
 *Note: Live authenticated LLM `/api/ask` end-to-end re-benchmarking requires populating `kavach/functions/api/.env` with rotated Zoho OAuth credentials (not available in the current shell environment).*
 
@@ -86,8 +86,8 @@ From `benchmark/results.json` (file timestamp `2026-07-18`, run against remote C
 |---|---|---|---|---|
 | Frontend production build | `npm run build` (`kavach/kavach`) | `0` | **PASS (0 errors, 0 warnings)** | `main.b9ce7f78.js` `390.17 kB` gzip (`+7.31 kB`), `main.f879374e.css` `21.48 kB` gzip (`+3.21 kB`). Stale `App.js:162` warning completely cleared. |
 | Backend regression tests | `node --test tests/stage01.test.js` (`kavach/functions/api`) | `0` | **14 / 14 PASS** (`328 ms`) | Zero regressions after Stage 02 UI refactor. |
-| Live HMR & API health check | `task-149.log` (user browser) | — | **PASS** | Webpack hot-reloaded `v2.css` + all new components cleanly; browser immediately requested `GET /server/api/health` and `GET /server/api/api/me`. |
-| Automated multi-viewport Chrome audit (`1920×1080`, `1536×864`, `1366×768`, `1024×768`, `390×844`) | `browser` subagent | — | **BLOCKED** | Chrome remote debugging not active (`DevToolsActivePort` ENOENT). Not claimed as passed; manual resize check required in local Chrome. |
+| Live HMR & API health check | `task-149.log` (user browser) |, | **PASS** | Webpack hot-reloaded `v2.css` + all new components cleanly; browser immediately requested `GET /server/api/health` and `GET /server/api/api/me`. |
+| Automated multi-viewport Chrome audit (`1920×1080`, `1536×864`, `1366×768`, `1024×768`, `390×844`) | `browser` subagent |, | **BLOCKED** | Chrome remote debugging not active (`DevToolsActivePort` ENOENT). Not claimed as passed; manual resize check required in local Chrome. |
 
 ### Stage 03 Voice Engine Verification (2026-12-22)
 

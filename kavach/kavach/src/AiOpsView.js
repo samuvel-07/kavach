@@ -18,7 +18,7 @@ const DarkTip = ({ active, payload, label }) => {
         <div key={i} className="chart-tip-row">
           <span className="chart-tip-dot" style={{ background: p.color || p.fill || '#94a3b8' }} />
           <span>{p.name}:</span>
-          <strong>{p.value != null ? String(p.value) : '—'}</strong>
+          <strong>{p.value != null ? String(p.value) : 'N/A'}</strong>
         </div>
       ))}
     </div>
@@ -183,7 +183,7 @@ export default function AiOpsView() {
                     </ResponsiveContainer>
                   </div>
                 ) : (
-                  <div className="ai-recent-empty">{NO_DATA} — submit a query in Chat or Voice to record runtime latency.</div>
+                  <div className="ai-recent-empty">{NO_DATA} · submit a query in Chat or Voice to record runtime latency.</div>
                 )}
               </div>
 
@@ -207,7 +207,7 @@ export default function AiOpsView() {
                     </ResponsiveContainer>
                   </div>
                 ) : (
-                  <div className="ai-recent-empty">{NO_DATA} — start services/voice-engine to report live RTX VRAM usage.</div>
+                  <div className="ai-recent-empty">{NO_DATA} · start services/voice-engine to report live RTX VRAM usage.</div>
                 )}
               </div>
             </div>
@@ -241,7 +241,7 @@ export default function AiOpsView() {
                   </ResponsiveContainer>
                 </div>
               ) : (
-                <div className="ai-recent-empty">{NO_DATA} — complete a voice session to record per-language recognition outcomes.</div>
+                <div className="ai-recent-empty">{NO_DATA} · complete a voice session to record per-language recognition outcomes.</div>
               )}
             </div>
           </div>
@@ -339,11 +339,11 @@ export default function AiOpsView() {
         ) : (
           <div className="gov-overview">
             {!bench ? (
-              <div className="ai-recent-empty">{NO_DATA} — run <code>node benchmark/run_benchmark_v2.js</code>.</div>
+              <div className="ai-recent-empty">{NO_DATA} · run <code>node benchmark/run_benchmark_v2.js</code>.</div>
             ) : (
               <>
                 <div className="v2-callout warn">
-                  <strong>Methodology Notice:</strong> Historical 30-case baseline (live remote QuickML LLM), updated 30-case offline run (deterministic orchestrator), and 64-case V2 ground-truth suite are shown separately — never equated as identical benchmarks.
+                  <strong>Methodology Notice:</strong> Historical 30-case baseline (live remote QuickML LLM), updated 30-case offline run (deterministic orchestrator), and 64-case V2 ground-truth suite are shown separately · never equated as identical benchmarks.
                 </div>
                 <div className="intel-table-wrap">
                   <table className="intel-table">

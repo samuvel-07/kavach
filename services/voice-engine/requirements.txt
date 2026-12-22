@@ -1,4 +1,4 @@
-# KAVACH 2.0 Voice Engine — Core Python 3.12 Dependencies (Fast Install)
+# KAVACH 2.0 Voice Engine | Core Python 3.12 Dependencies (Fast Install)
 # Uses faster-whisper's bundled Silero VAD (ONNX Runtime) with automatic CUDA -> CPU int8 fallback.
 # For optional RTX 4050 GPU acceleration (~1.2 GB CUDA 12 DLLs), also install requirements-cuda.txt.
 

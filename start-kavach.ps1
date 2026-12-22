@@ -1,4 +1,4 @@
-# KAVACH 2.0 — One-Click Catalyst Full-Stack Startup
+# KAVACH 2.0 | One-Click Catalyst Full-Stack Startup
 # Run with: powershell -ExecutionPolicy Bypass -File .\start-kavach.ps1
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path

@@ -1,4 +1,4 @@
-# KSP Police FIR Database — Schema Grounding Document
+# KSP Police FIR Database | Schema Grounding Document
 
 > Source: Karnataka Police Department ER Diagram (Datathon 2026 dataset).
 > This file is the single source of truth for all NL→SQL generation, data
@@ -15,7 +15,7 @@
   Zero FIR `804430006202600001`, PAR `404430006202600001`.
 
 ### CaseNo format (9 digits)
-`YYYY` + 5-digit running serial — i.e. the **last 9 digits of CrimeNo**.
+`YYYY` + 5-digit running serial, i.e. the **last 9 digits of CrimeNo**.
 Unique per police station, per case category, per year. Example: `202600001`.
 
 ### ChargesheetDetails.cstype (final report type)
@@ -68,7 +68,7 @@ GenderID (M/F/T), PersonID (A1, A2, ...).
 ArrestSurrenderID (PK), CaseMasterID (FK→CaseMaster),
 ArrestSurrenderTypeID (lookup: arrest vs surrender), ArrestSurrenderDate,
 ArrestSurrenderStateId (FK→State), ArrestSurrenderDistrictId (FK→District),
-PoliceStationID (FK→Unit), IOID (FK→Employee — investigating officer),
+PoliceStationID (FK→Unit), IOID (FK→Employee, investigating officer),
 CourtID (FK→Court), AccusedMasterID (FK→Accused),
 IsAccused (BIT), IsComplainantAccused (BIT).
 
@@ -99,7 +99,7 @@ CrimeHeadID (FK→CrimeHead), ActCode (FK→Act), SectionCode.
 - **OccupationMaster**: OccupationID (PK), OccupationName
 - **ReligionMaster**: ReligionID (PK), ReligionName
 - **CasteMaster**: caste_master_id (PK), caste_master_name
-  ⚠ Note the snake_case PK name — only table that differs in convention.
+  ⚠ Note the snake_case PK name, only table that differs in convention.
 
 ### Geography & org structure
 - **State**: StateID (PK), StateName, NationalityID, Active
@@ -118,16 +118,16 @@ EmployeeDOB, GenderID, BloodGroupID, PhysicallyChallenged (BIT), AppointmentDate
 
 ### ChargesheetDetails
 CSID (PK), CaseMasterID (FK→CaseMaster), csdate (DATETIME),
-cstype (CHAR: A/B/C — see rules), PolicePersonID (FK→Employee).
+cstype (CHAR: A/B/C, see rules), PolicePersonID (FK→Employee).
 
 ## Key relationships (cardinality)
 
-- CaseMaster 1—N Victim, Accused, ArrestSurrender, ComplainantDetails, ActSectionAssociation
-- CaseMaster N—1 CaseCategory, GravityOffence, CrimeHead (major), CrimeSubHead (minor), CaseStatusMaster, Court, Employee (registering officer)
-- Accused N—1 CaseMaster; ArrestSurrender N—1 Accused (via AccusedMasterID)
-- Act 1—N Section; Act 1—N CrimeHeadActSection; CrimeHead 1—N CrimeSubHead
-- District N—1 State; Court N—1 District; Unit N—1 District/State/UnitType; Unit self-references ParentUnit
-- Employee N—1 District, Unit, Rank, Designation
+- CaseMaster 1: N Victim, Accused, ArrestSurrender, ComplainantDetails, ActSectionAssociation
+- CaseMaster N: 1 CaseCategory, GravityOffence, CrimeHead (major), CrimeSubHead (minor), CaseStatusMaster, Court, Employee (registering officer)
+- Accused N: 1 CaseMaster; ArrestSurrender N: 1 Accused (via AccusedMasterID)
+- Act 1: N Section; Act 1: N CrimeHeadActSection; CrimeHead 1: N CrimeSubHead
+- District N: 1 State; Court N: 1 District; Unit N: 1 District/State/UnitType; Unit self-references ParentUnit
+- Employee N: 1 District, Unit, Rank, Designation
 
 ## Common join paths for NL→SQL
 

@@ -1,4 +1,4 @@
-# KAVACH 2.0 — Local Streaming Voice Engine
+# KAVACH 2.0 | Local Streaming Voice Engine
 
 Isolated Python 3.12 FastAPI + WebSocket service providing continuous streaming audio, **Silero VAD** (via `faster-whisper`'s bundled ONNX Runtime model), and **Faster-Whisper** multilingual ASR (`en`, `kn`, `hi`, `ta`, `auto`) with GPU/CPU auto-fallback and **zero raw audio retention**.
 

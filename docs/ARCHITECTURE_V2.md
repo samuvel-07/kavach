@@ -1,4 +1,4 @@
-# KAVACH 2.0 — Target Architecture
+# KAVACH 2.0 | Target Architecture
 
 > **Design Principle:** *Conversational Intelligence. Verifiable Evidence. Governed Autonomy.*
 > Preserves the existing **React 19 + Node/Express + Zoho Catalyst** core while adding modular agentic orchestration, privacy-aware model routing, tamper-evident auditability, real case dossiers, and optional local GPU/Python microservices.
@@ -59,7 +59,7 @@ flowchart TB
 ### 2.1 Governed Multi-Agent Orchestration
 Each complex query passes through explicit, inspectable stages (emitting a real structured `trace`):
 1. **Intent & Privacy Classifier:** Classifies query type (`sql_analytics`, `case_lookup`, `network_analysis`, `spatial_query`, `multi_hop_investigation`, `out_of_scope`, `blocked_mutation`) and assigns a data-sensitivity tier (`PUBLIC_SCHEMA`, `SYNTHETIC_CASE`, `SENSITIVE_PII`).
-2. **Planner:** Selects one or more governed read-only tools — never grants raw write access to the database.
+2. **Planner:** Selects one or more governed read-only tools, never grants raw write access to the database.
 3. **Tool Executors (Zero-Mock):**
    - `zcql_query`: Hardened single-table ZCQL with strict allowlist, comment stripping, single-level subquery limit, self-correction retry, and dynamic date resolver.
    - `case_dossier`: Aggregates `CaseMaster`, `Accused`, `Victim`, `ComplainantDetails`, `ArrestSurrender`, `ChargesheetDetails`, `ActSectionAssociation`, and `Employee` + related cases.
@@ -71,10 +71,10 @@ Each complex query passes through explicit, inspectable stages (emitting a real 
 
 ### 2.2 Privacy-Aware Model Router
 Routes prompts strictly by sensitivity policy and provider health:
-- **`LOCAL_ONLY`:** Ollama `llama3:8b` (`http://127.0.0.1:11434`) — zero external egress; suitable for private AI deployments.
+- **`LOCAL_ONLY`:** Ollama `llama3:8b` (`http://127.0.0.1:11434`): zero external egress; suitable for private AI deployments.
 - **`SOVEREIGN_CLOUD`:** Zoho QuickML GLM (project's primary enterprise cloud model inside Zoho Catalyst IN region).
-- **`EXTERNAL_SYNTHETIC`:** Groq (`GROQ_API_KEY` already configured) or Gemini (when configured) — **only** permitted for non-sensitive schema/synthetic queries after passing regex PII scrubbing. Never receives unmasked real PII.
-- Every call records `{ provider, model, latencyMs, fallbackUsed, policyDecision }` — no silent switching.
+- **`EXTERNAL_SYNTHETIC`:** Groq (`GROQ_API_KEY` already configured) or Gemini (when configured): **only** permitted for non-sensitive schema/synthetic queries after passing regex PII scrubbing. Never receives unmasked real PII.
+- Every call records `{ provider, model, latencyMs, fallbackUsed, policyDecision }`: no silent switching.
 
 ### 2.3 Tamper-Evident Audit & Observability
 Every query, agent step, provider call, and HITL decision generates a chained ledger record:

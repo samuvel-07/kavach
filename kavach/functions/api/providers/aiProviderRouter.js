@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * KAVACH 2.0 — Stage 08 Modular Multi-Provider AI Router & Health Monitor
+ * KAVACH 2.0 | Stage 08 Modular Multi-Provider AI Router & Health Monitor
  *
  * Supported providers: ZOHO_QUICKML | GEMINI | GROQ | LOCAL | DETERMINISTIC
  * Provider states:
